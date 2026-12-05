@@ -39,6 +39,7 @@ jobs:
       - name: Verify archived versions are unchanged
         run: |
           set -euo pipefail
+          shopt -s nullglob     # no archive/ until the first version is frozen
           for d in archive/*/; do
             echo "Checking ${d}"
             (cd "$d" && sha256sum --check --quiet SHA256SUMS)
@@ -52,6 +53,7 @@ jobs:
           set -euo pipefail
           rm -rf docs/archive
           latest=$(jq -r '.latest' versions.json)
+          shopt -s nullglob
           for d in archive/*/; do
             v=$(basename "$d")
             cp -R "$d" "docs/${v}"

@@ -1,0 +1,5 @@
+provider,wue_site_l_per_kwh_it,wue_rung,ewif_l_per_kwh,ewif_rung,aware_cf_onsite,aware_cf_generation,aware_rung,sections,notes
+anthropic,,3,,3,,,3,provider-data;default-generation-factor;aware-factors,Blank values = the defaults in parameters.csv
+google,,3,,3,,,3,provider-data;default-generation-factor;aware-factors,Fleet WUE (1.15 L/kWh) does not cover third-party capacity; default applies
+openai,,3,,3,,,3,provider-data;default-generation-factor;aware-factors,
+default,,3,,3,,,3,provider-data;default-generation-factor;aware-factors,Any provider without its own row

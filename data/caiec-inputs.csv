@@ -1,0 +1,8 @@
+parameter,value,unit,caiec_version,notes
+host_uplift_gpu,1.50,x,CAIEC-1226,Copied from sustainableaigroup/ai-emissions data/parameters.csv for the worked example and reference inventory only
+host_uplift_tpu,1.43,x,CAIEC-1226,
+idle_uplift,1.10,x,CAIEC-1226,Serving energy only
+pue,1.45,x,CAIEC-1226,
+dev_ratio,1.6,x,CAIEC-1226,Sector development ratio
+embodied_gco2e_per_kwh_gpu,90,gCO2e/kWh,CAIEC-1226,Basis of the TPU proxy ratio
+embodied_gco2e_per_kwh_tpu,145,gCO2e/kWh,CAIEC-1226,

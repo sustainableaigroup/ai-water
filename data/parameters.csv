@@ -1,0 +1,27 @@
+parameter,value,unit,shown_as,applies_to,sections,source,notes
+wue_site_l_per_kwh_it,0.54,L/kWh,0.54 L/kWh,"On-site water, per kWh of IT energy",default-wue;adopted-factors;calculation-steps;worked-example,lbnl2024datacenter,Rung 3 default. Derived below; LBNL's plotted national average divides the same water by total electricity
+lbnl_direct_water_2023_billion_l,66,billion L,66 billion litres,US data center direct water 2023,default-wue,lbnl2024datacenter,LBNL (2024) Fig. 5.9
+lbnl_dc_electricity_2023_twh,176,TWh,176 TWh,US data center electricity 2023,default-wue,lbnl2024datacenter,LBNL (2024) Fig. 5.6
+lbnl_infrastructure_share_2023,0.30,fraction,30%,Share of data center electricity used outside IT equipment,default-wue,lbnl2024datacenter,LBNL (2024) Fig. 5.6
+ewif_l_per_kwh,1.27,L/kWh,1.27 L/kWh,"Generation water, per kWh of facility energy",default-generation-factor;adopted-factors;calculation-steps;worked-example,electricitymaps2026brief,"Rung 3 default. US contiguous 2025, consumption-based (flow-traced), direct freshwater, net reservoir evaporation for hydropower"
+ewif_generation_based,1.24,L/kWh,1.24 L/kWh,US electricity generated 2025,default-generation-factor,electricitymaps2026brief,
+ewif_excl_hydro,0.96,L/kWh,0.96 L/kWh,"US 2025, consumption-based, excluding hydropower",default-generation-factor;hydropower;sensitivity-scenarios,electricitymaps2026brief,Lower sensitivity
+ewif_lbnl_dc_weighted,4.52,L/kWh,4.52 L/kWh,"US 2023, data-center-weighted, gross primary-purpose hydro",lbnl-reconciliation;sensitivity-scenarios,lbnl2024datacenter;siddik2024spatially,Upper sensitivity
+hydro_share_consumption_us,0.059,fraction,5.9%,Hydropower share of US electricity consumed 2025,hydropower,electricitymaps2026brief,
+hydro_share_water_us,0.29,fraction,29%,Hydropower share of US generation water 2025,hydropower,electricitymaps2026brief,
+tsmc_water_consumed_2024_thousand_m3,116840,thousand m3,116.84 million m³,TSMC water consumed 2024,embodied-volume,tsmc2025sasb,SASB TC-SC-140a.1
+tsmc_wafers_2024_million,17,million wafers,17 million,TSMC production 2024 (12-inch equivalent),embodied-volume,tsmc2025sasb,SASB TC-SC-000.A
+h100_wafer_equivalents,0.16,wafers,0.16,"H100 package silicon after yield: logic die, five HBM3 stacks, interposer",embodied-volume,,Author calculation
+service_life_years,3,years,3 years,Hardware service life (CAIEC §7.3),amortization,saig2026caiec,Same as embodied carbon
+h100_tdp_w,700,W,700 W,H100 SXM thermal design power,amortization,saig2026caiec,
+gpu_avg_power_share,0.40,fraction,40%,Lifetime average accelerator power as a share of TDP (CAIEC §7.3),amortization,saig2026caiec,Same as embodied carbon
+ademe_h100_manufacturing_m3eq,95.4,m3 world-eq,95.4 m³,"H100 SXM manufacturing, scarcity-weighted (original AWARE), end of life excluded",embodied-scarcity,ademe2026gpu,
+emb_water_l_per_kwh_gpu,0.15,L/kWh,0.15 L/kWh,"Embodied water volume, per kWh of accelerator energy, GPU-served",embodied-volume;adopted-factors;calculation-steps;worked-example,tsmc2025sasb,Derived below
+emb_water_aware_l_eq_per_kwh_gpu,13.0,L world-eq/kWh,13.0 L,"Embodied water, scarcity-weighted, per kWh of accelerator energy, GPU-served",embodied-scarcity;adopted-factors;calculation-steps;worked-example,ademe2026gpu,Derived below
+caiec_embodied_ratio_tpu_gpu,1.61,x,×1.61,Ratio of CAIEC TPU to GPU embodied carbon intensity (145 ÷ 90),tpu-proxy,saig2026caiec,
+emb_water_l_per_kwh_tpu,0.24,L/kWh,0.24 L/kWh,"Embodied water volume, TPU-served (proxy)",tpu-proxy;adopted-factors,saig2026caiec,GPU factor × 1.61
+emb_water_aware_l_eq_per_kwh_tpu,20.9,L world-eq/kWh,20.9 L,"Embodied water, scarcity-weighted, TPU-served (proxy)",tpu-proxy;adopted-factors,saig2026caiec,GPU factor × 1.61
+aware_cf_us_nonag,11.3,L world-eq/L,11.3,"AWARE 2.0, United States, non-agricultural, annual",aware-factors;adopted-factors;calculation-steps;worked-example,seitfudem2025aware,Default for on-site and generation water
+aware_cf_us_ef31,9.09,L world-eq/L,9.09,"Original AWARE (EF 3.1), United States, non-agricultural",ef31-reconciliation,boulay2018aware,
+aware_cf_ai_weighted,9.6,L world-eq/L,9.6,"AWARE 2.0 state factors weighted by US frontier AI data center capacity",aware-factors;sensitivity-scenarios,seitfudem2025aware;epoch2026datacenters,Author calculation over 66 sites (about 11 GW)
+consumption_share_onsite,0.75,fraction,0.75,On-site consumption as a share of withdrawal,withdrawal,google2026environmental;equinix2025data,Converts provider-reported withdrawal; never applied to generation water
