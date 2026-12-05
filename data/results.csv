@@ -1,0 +1,30 @@
+result,value,shown,section,in_text
+lbnl_it_electricity_2023_twh,123.2,123 TWh,default-wue,yes
+tsmc_water_per_wafer_m3,6.87294,6.9 m³,embodied-volume,yes
+h100_fab_water_l,1099.67,"1,100 L",embodied-volume,yes
+lifetime_accelerator_kwh_gpu,7358.4,"7,358 kWh",amortization,yes
+worked_inventory_onsite_m3,175.616,175.6,worked-example,yes
+worked_inventory_generation_m3,598.883,598.9,worked-example,yes
+worked_inventory_embodied_m3,31.317,31.3,worked-example,yes
+worked_inventory_total_m3,805.817,805.8,worked-example,yes
+worked_inventory_scarcity_m3,11466,"11,466",worked-example,yes
+worked_inference_onsite_m3,71.5473,71.5,worked-example,yes
+worked_inference_generation_m3,243.99,244.0,worked-example,yes
+worked_inference_embodied_m3,12.045,12.0,worked-example,yes
+worked_inference_total_m3,327.582,327.6,worked-example,yes
+worked_inference_scarcity_m3,4609.47,"4,609",worked-example,yes
+worked_development_total_m3,478.235,478.2,worked-example,yes
+session_onsite_ml,0.604419,0.60,per-session-illustration,yes
+session_generation_ml,2.06118,2.06,per-session-illustration,yes
+session_embodied_ml,0.101754,0.10,per-session-illustration,yes
+session_total_ml,2.76735,2.77,per-session-illustration,yes
+session_scarcity_ml,38.9399,38.9,per-session-illustration,yes
+reference_inventory_total_m3,1985.4,"1,985",e.3-reference-inventory,yes
+reference_inventory_scarcity_m3,30103.3,"30,103",e.3-reference-inventory,yes
+reference_inventory_onsite_m3,427.194,427,e.3-reference-inventory,yes
+reference_inventory_generation_m3,1456.81,"1,457",e.3-reference-inventory,yes
+reference_inventory_embodied_m3,101.4,101,e.3-reference-inventory,yes
+worked_share_onsite,0.217936,22%,worked-example,yes
+worked_share_generation,0.743201,74%,worked-example,yes
+worked_share_embodied,0.0388637,4%,worked-example,yes
+worked_share_embodied_scarcity,0.236712,24%,worked-example,yes

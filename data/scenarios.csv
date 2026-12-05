@@ -1,0 +1,12 @@
+scenario,section,measure,changes,value,shown_as,source,notes
+ewif-excl-hydro,sensitivity-scenarios,inventory_water_change,ewif_l_per_kwh=0.96,-0.1791,−18%,electricitymaps2026brief,Hydropower water and electricity removed
+ewif-lbnl,sensitivity-scenarios,inventory_water_change,ewif_l_per_kwh=4.52,1.8777,+188%,lbnl2024datacenter;siddik2024spatially,Gross primary-purpose hydro allocation
+wue-hyperscale,sensitivity-scenarios,inventory_water_change,wue_site_l_per_kwh_it=0.32,-0.0877,−9%,lbnl2024datacenter,LBNL 2023 hyperscale aggregate
+wue-ai-specialized,sensitivity-scenarios,inventory_water_change,wue_site_l_per_kwh_it=0.61,0.0279,+3%,lbnl2024datacenter,LBNL 2023 AI-specialized aggregate
+wue-google-fleet,sensitivity-scenarios,inventory_water_change,wue_site_l_per_kwh_it=1.15,0.2431,+24%,google2025environmental,Google freshwater WUE Category 2 for 2023 and 2024
+wue-dry,sensitivity-scenarios,inventory_water_change,wue_site_l_per_kwh_it=0,-0.2152,−22%,,Dry or closed-loop heat rejection
+emb-six-year-life,sensitivity-scenarios,inventory_water_change,service_life_years=6,-0.0255,−3%,saig2026caiec,
+emb-host-low,sensitivity-scenarios,inventory_scarcity_change,emb_host_multiplier=1.8,0.2342,+23%,schneider2025tpulca,Host server added at the TPU v6e host share
+emb-host-high,sensitivity-scenarios,inventory_scarcity_change,emb_host_multiplier=3.62,0.7671,+77%,saig2026caiec,Host server added at CAIEC's GPU host-tray uplift
+aware-ai-weighted,sensitivity-scenarios,inventory_scarcity_change,aware_cf_us_nonag=9.6,-0.1064,−11%,seitfudem2025aware;epoch2026datacenters,AI-capacity-weighted AWARE 2.0
+ewif-excl-hydro-scarcity,sensitivity-scenarios,inventory_scarcity_change,ewif_l_per_kwh=0.96,-0.1335,−13%,electricitymaps2026brief,
