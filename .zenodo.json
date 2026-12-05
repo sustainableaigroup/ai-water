@@ -1,0 +1,20 @@
+{
+  "title": "Closed AI Water Calculation: Converting CLEER energy into water consumption for enterprise use of closed AI models",
+  "description": "Companion to the CLEER Technical Report and the Closed AI Emissions Calculation (CAIEC). Describes how CLEER accelerator energy and CAIEC facility energy for closed AI models are converted into freshwater consumption for enterprise inventories, covering on-site cooling water, electricity generation water, hardware manufacturing water, scarcity weighting with AWARE 2.0, withdrawal, uncertainty and alignment with existing frameworks. Interactive version: https://reports.sustainableaigroup.com/ai-water/",
+  "upload_type": "publication",
+  "publication_type": "report",
+  "creators": [
+    {"name": "Gamazaychikov, Boris", "affiliation": "Sustainable AI Group"},
+    {"name": "Jegham, Nidhal", "affiliation": "Sustainable AI Group"},
+    {"name": "Luccioni, Sasha", "affiliation": "Sustainable AI Group"}
+  ],
+  "license": "cc-by-4.0",
+  "keywords": ["AI", "water footprint", "water consumption", "water scarcity", "AWARE", "data centers", "LLM", "CLEER"],
+  "related_identifiers": [
+    {"identifier": "https://reports.sustainableaigroup.com/CLEER-Tech-Report/", "relation": "isSupplementTo", "resource_type": "publication-report"},
+    {"identifier": "https://reports.sustainableaigroup.com/ai-emissions/1226/", "relation": "isSupplementTo", "resource_type": "publication-report"},
+    {"identifier": "https://reports.sustainableaigroup.com/ai-water/1226/", "relation": "isIdenticalTo", "resource_type": "publication-report"}
+  ],
+  "version": "CAIWC-1226",
+  "language": "eng"
+}

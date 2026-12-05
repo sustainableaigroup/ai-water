@@ -1,0 +1,19 @@
+{
+  "report": "Closed AI Water Calculation",
+  "series": "CAIWC",
+  "latest": "1226",
+  "concept_doi": null,
+  "versions": [
+    {
+      "code": "1226",
+      "id": "CAIWC-1226",
+      "date": null,
+      "url": "/ai-water/1226/",
+      "pdf": "/ai-water/1226/CAIWC-1226.pdf",
+      "doi": null,
+      "changelog": null,
+      "cleer_factor_release": "1226",
+      "caiec_version": "CAIEC-1226"
+    }
+  ]
+}

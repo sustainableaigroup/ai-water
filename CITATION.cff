@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this methodology, please cite the specific version you applied."
+title: "Closed AI Water Calculation"
+authors:
+  - family-names: Gamazaychikov
+    given-names: Boris
+    affiliation: Sustainable AI Group
+  - family-names: Jegham
+    given-names: Nidhal
+    affiliation: Sustainable AI Group
+  - family-names: Luccioni
+    given-names: Sasha
+    affiliation: Sustainable AI Group
+version: CAIWC-1226
+license: CC-BY-4.0
+url: "https://reports.sustainableaigroup.com/ai-water/1226/"
+repository-code: "https://github.com/sustainableaigroup/ai-water"
+preferred-citation:
+  type: report
+  title: "Closed AI Water Calculation: Converting CLEER energy into water consumption for enterprise use of closed AI models"
+  authors:
+    - family-names: Gamazaychikov
+      given-names: Boris
+    - family-names: Jegham
+      given-names: Nidhal
+    - family-names: Luccioni
+      given-names: Sasha
+  institution:
+    name: Sustainable AI Group
+  year: 2026
+  version: CAIWC-1226
+  url: "https://reports.sustainableaigroup.com/ai-water/1226/"
