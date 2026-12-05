@@ -34,7 +34,7 @@ typography:
     - family: Inter
       source: google
       weight: [400, 500, 600, 700]
-    - family: DM Sans
+    - family: Source Serif 4
       source: google
       weight: [400, 500, 600, 700]
     - family: DM Mono
