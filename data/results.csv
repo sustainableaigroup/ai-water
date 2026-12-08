@@ -19,11 +19,11 @@ session_generation_ml,2.06118,2.06,per-session-illustration,yes
 session_embodied_ml,0.101754,0.10,per-session-illustration,yes
 session_total_ml,2.76735,2.77,per-session-illustration,yes
 session_scarcity_ml,38.9399,38.9,per-session-illustration,yes
-reference_inventory_total_m3,1985.4,"1,985",e.3-reference-inventory,yes
-reference_inventory_scarcity_m3,30103.3,"30,103",e.3-reference-inventory,yes
-reference_inventory_onsite_m3,427.194,427,e.3-reference-inventory,yes
-reference_inventory_generation_m3,1456.81,"1,457",e.3-reference-inventory,yes
-reference_inventory_embodied_m3,101.4,101,e.3-reference-inventory,yes
+reference_inventory_total_m3,1985.4,"1,985",d.3-reference-inventory,yes
+reference_inventory_scarcity_m3,30103.3,"30,103",d.3-reference-inventory,yes
+reference_inventory_onsite_m3,427.194,427,d.3-reference-inventory,yes
+reference_inventory_generation_m3,1456.81,"1,457",d.3-reference-inventory,yes
+reference_inventory_embodied_m3,101.4,101,d.3-reference-inventory,yes
 worked_share_onsite,0.217936,22%,worked-example,yes
 worked_share_generation,0.743201,74%,worked-example,yes
 worked_share_embodied,0.0388637,4%,worked-example,yes

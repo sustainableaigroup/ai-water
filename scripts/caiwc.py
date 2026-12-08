@@ -229,7 +229,7 @@ def results(d):
     ref = reference_inventory(d)
     for k in ("total_l", "scarcity_l_eq", "onsite_l", "generation_l", "embodied_l"):
         v = ref[k] / 1000
-        rows.append((f"reference_inventory_{k.replace('_l_eq', '').replace('_l', '')}_m3", v, f"{v:,.0f}", "e.3-reference-inventory"))
+        rows.append((f"reference_inventory_{k.replace('_l_eq', '').replace('_l', '')}_m3", v, f"{v:,.0f}", "d.3-reference-inventory"))
     for k, base in (("onsite_l", "total_l"), ("generation_l", "total_l"), ("embodied_l", "total_l"),
                     ("embodied_scarcity_l_eq", "scarcity_l_eq")):
         v = w["inventory"][k] / w["inventory"][base]

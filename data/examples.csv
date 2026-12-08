@@ -1,5 +1,5 @@
 example,hardware_class,serving_accelerator_kwh,section,notes
 worked-example,gpu-served,80300,worked-example,Same serving accelerator energy as CAIEC §10.2
-reference-inventory,gpu-served,100000,e.3-reference-inventory,Fixed across releases
-reference-inventory,tpu-served,100000,e.3-reference-inventory,Fixed across releases
+reference-inventory,gpu-served,100000,d.3-reference-inventory,Fixed across releases
+reference-inventory,tpu-served,100000,d.3-reference-inventory,Fixed across releases
 session-illustration,gpu-served,0.00067836,per-session-illustration,"Inference only. Facility energy 1.623 Wh per session, from the CLEER Dashboard (GPT-4o, Chat Typical), divided by the serving uplift ×2.3925"

@@ -177,153 +177,153 @@ format:
 )[#it]
 ```
 
-# Acknowledgements {#acknowledgements .unnumbered}
-
-We thank the following people and groups for their input and feedback on this methodology:
-
-* [Ryan Sholin](https://app.electricitymaps.com/docs/reference/sustainability/water-intensity), Electricity Maps, for the 2025 US electricity water intensity data and context on hydropower and imported electricity. CAIWC's electricity generation water factors come from [Electricity Maps](https://app.electricitymaps.com/docs/reference/sustainability/water-intensity).
-* [Anne Kehlhofer](https://www.linkedin.com/in/anne-karin-kehlhofer-839b437/), Global Director, ESG, Xero, for feedback from a reporting company's perspective, including the request to report scarcity-weighted water next to every volume.
-* [Shaolei Ren](https://shaoleiren.github.io/), Professor of Electrical and Computer Engineering, University of California, Riverside, for reviewing the on-site water basis, the treatment of hydropower and supply-chain water.
-* The [Green Software Foundation](https://greensoftware.foundation/standards/swi/) Software Water Intensity (SWI) Standard Working Group, of which Sustainable AI Group is a member. The SWI specification is still in development and has not been published; CAIWC draws on the working group's discussions but does not claim conformance with it.
-
-Their input does not imply endorsement of the methodology or its results. Any errors are our own.
-
 # 1. Introduction {#introduction}
 
-AI's water use has become one of the most cited and least consistent figures in public debate about the technology. Published estimates for a single chatbot prompt range from a quarter of a millilitre to 10–50 mL [@google2025environmental; @li2025thirsty]. Most of the spread comes from what is counted: estimates include different water, in different places, measured in different ways.
+Published estimates of water use for a single chat query range from about 0.25 mL to 10–50 mL [@google2025environmental; @li2025thirsty]. Much of that spread reflects which water sources each estimate includes, where the water is consumed and how it is measured.
 
-This document sets out how Sustainable AI Group (SAIG) converts the energy of closed AI model use into water consumption for a corporate inventory. It starts from the facility energy the Closed AI Emissions Calculation (CAIEC) already produces [@saig2026caiec] and adds the water used to cool data centers, to generate their electricity and to manufacture their hardware. For each, it adopts the best available current evidence, states the basis, and reports the alternatives as sensitivities.
+In this report, Sustainable AI Group (SAIG) estimates freshwater consumption from a company's use of closed AI models. This calculation uses energy estimates from the [Closed AI Emissions Calculation (CAIEC)](https://doi.org/10.5281/zenodo.24836888) and applies separate water factors for data center cooling, electricity generation and hardware manufacturing [@saig2026caiec]. Each factor has a stated basis, and sensitivity scenarios show how alternative assumptions affect the inventory.
 
-## 1.1 Why AI Water Is Complex {#why-ai-water-is-complex}
+## 1.1 What determines an AI water estimate {#why-ai-water-is-complex}
 
-Five features make water harder to account for than carbon.
+For a typical request served in the US, power plants account for about three quarters of water consumption, on-site cooling for about one fifth (§8.2), and chip manufacturing for the rest. Most providers disclose only on-site water, which includes water evaporated in cooling towers and other cooling systems.
 
-First, water is used in three places, and the largest is not the data center. Cooling towers and evaporative systems consume water on site. Power plants consume water to generate the electricity the data center draws. Semiconductor fabs consume water to make the chips. For a typical US-served request, electricity generation accounts for about three quarters of the total and on-site cooling for about one fifth (§8.2). Figures that report on-site water alone, as most provider disclosures do, leave out most of the footprint.
+*Withdrawal* measures all water taken from a source, whereas *consumption* measures the share that never returns, usually because it evaporates. Depending on the technology, power plants withdraw 0.3 to 534 litres per kWh and consume at most about 4 L/kWh [@mytton2021water]. Data center water usage effectiveness (WUE) can use either basis. The EU reporting regime counts all water entering the site, which is withdrawal, while EN 50600-4-9 subtracts the water a site discharges back to the sewer or a water body, which brings it close to consumption [@eu2024delegated; @en50600-4-9]. We report consumption as the primary metric and on-site withdrawal separately where the data allow.
 
-Second, withdrawal and consumption differ by an order of magnitude. Withdrawal is water taken from a source; consumption is the part not returned, mostly through evaporation. Depending on the technology, power plants withdraw between 0.3 and 534 litres per kWh but consume at most about 4 [@mytton2021water]. Corporate WUE figures also mix the two: the EU reporting regime measures water input, while EN 50600-4-9 measures input minus discharge [@eu2024delegated; @en50600-4-9]. This document reports consumption as the headline and withdrawal as a secondary figure.
+Reservoirs lose water to evaporation even when their turbines are idle; many also supply irrigation water, control floods or support recreation. How much evaporation an inventory attributes to electricity depends on its allocation convention: across the conventions listed in §4.4, US electricity water intensity ranges from 0.96 to 4.52 L/kWh.
 
-Third, hydropower can dominate the result. A reservoir evaporates water whether or not its turbines run, and many reservoirs also serve irrigation, flood control and recreation. How much of that evaporation is charged to electricity is a convention, not a measurement. Under the conventions in current use, the US average water intensity of electricity ranges from 0.96 to 4.52 L/kWh (§4.4).
+Furthermore, a litre consumed in Arizona can have a different local effect from a litre consumed in Virginia, and scarcity weighting accounts for this difference. Water is drawn from specific rivers and aquifers: the freshwater consumed for 1,451 US data centers in 2024 came from 857 of the country's 86,733 small watersheds, and 55 of them supplied half of it [@han2026zipcode]. However, providers rarely identify where they serve a request, and the power plants and chip factories may draw water from other basins.
 
-Fourth, the effect of a litre depends on where it is used. A litre evaporated in Arizona has a different effect from a litre in Virginia. Scarcity weighting converts volumes into a common unit, but the location of AI serving is rarely disclosed, and power plants and fabs are in different basins from the data center.
-
-Fifth, water use varies by hour and season. Evaporative cooling is concentrated on the hottest days. Annual averages are the right basis for an inventory, but they hide peaks that matter to local water systems [@han2026smallbottle].
+Finally, evaporative cooling demand peaks on hot days. Across the same 1,451 data centers, water consumption peaked in August at 1.26 times the monthly average, and on-site water at 1.41 times [@han2026zipcode]. Annual averages suit a corporate inventory, but they can obscure seasonal and hourly demands on local water systems [@han2026smallbottle].
 
 ## 1.2 Approach {#approach}
 
-No single standard covers AI water use end to end. We therefore draw on the standards and data that cover each part, and use the most recent evidence for each factor:
+We use the following standards and datasets because each covers a different part of AI water use.
 
-* **ISO 14046 and the AWARE method** define water consumption, the treatment of saline and returned water, and scarcity weighting [@iso14046; @seitfudem2025aware].
-* **ITU-T L.1801** names the same three components (hardware production, direct cooling water and indirect energy-generation water) and provides the life-cycle framing for AI systems [@itu2026l1801].
-* **The Green Software Foundation's SWI working group** is developing a specification for software water intensity. This calculation uses the same three components and per-kWh structure; SAIG is a member of the working group, and the specification is not yet final.
-* **Electricity Maps** provides 2025 US electricity water intensity, traced through grid imports, with a documented hydropower method [@electricitymaps2026brief; @electricitymaps2026water].
-* **Lawrence Berkeley National Laboratory (LBNL)** provides the US data center water and energy totals behind the on-site default [@lbnl2024datacenter].
-* **ADEME's GPU life-cycle assessment and TSMC's water disclosures** provide the manufacturing evidence [@ademe2026gpu; @tsmc2025sasb].
+* ISO 14046 and the AWARE method define water consumption, the treatment of saline and returned water, and scarcity weighting [@iso14046; @seitfudem2025aware].
+* ITU-T L.1801 names the same three components (hardware production, direct cooling water and indirect energy-generation water) and provides the life-cycle framing for AI systems [@itu2026l1801].
+* The Green Software Foundation's SWI working group is developing a specification for software water intensity. This calculation uses the same three components and per-kWh structure; SAIG is a member of the working group, and the specification is not yet final.
+* Electricity Maps provides 2025 US electricity water intensity, traced through grid imports, with a documented hydropower method [@electricitymaps2026brief; @electricitymaps2026water].
+* Lawrence Berkeley National Laboratory (LBNL) provides the US data center water and energy totals behind the on-site default [@lbnl2024datacenter].
+* ADEME's GPU life-cycle assessment and TSMC's water disclosures provide the manufacturing evidence [@ademe2026gpu; @tsmc2025sasb].
 
-Where sources agree, we adopt the shared value. Where they differ, we explain the difference and report the range.
+We use the common value when sources agree; when estimates differ, we explain why and report the range.
 
 ## 1.3 Relationship to CLEER and CAIEC {#relationship-to-cleer-and-caiec}
 
-CLEER estimates the accelerator energy per token for closed models [@saig2026cleer]. CAIEC converts that energy into IT and facility energy, using host, idle-capacity and PUE factors, and allocates model-development energy [@saig2026caiec]. This document uses CAIEC's energies without change: each water factor applies to the energy quantity it is defined on. A change to a CAIEC factor changes water results through those energies; no CAIEC factor is restated here.
+The CLEER methodology estimates the accelerator energy per token for closed AI models [@saig2026cleer].
 
-## 1.4 Calculation Chain {#calculation-chain}
+CAIEC converts this energy into IT and facility energy using factors for host equipment, idle capacity and power usage effectiveness (PUE). It also allocates model-development energy [@saig2026caiec]. We use these energy estimates directly: revisions to a CAIEC factor feed through to the water components that depend on the affected energy estimate.
 
-Three volumes are calculated from three energy quantities:
+## 1.4 Energy basis for each component {#calculation-chain}
 
-* **On-site water** from IT energy, because WUE is defined per kWh of IT equipment energy.
-* **Generation water** from facility energy, because power plants supply all of the facility's electricity, including cooling and losses.
-* **Embodied water** from accelerator energy, as embodied carbon is in CAIEC.
+Each water factor applies to a specific energy quantity:
 
-Their sum is the reported water consumption. A scarcity-weighted result is reported next to every volume and is never added to it. §8.1 gives the full equations.
+* *On-site water* from IT energy, because WUE is defined per kWh of IT equipment energy.
+* *Generation water* from facility energy, because power plants supply all of the facility's electricity, including cooling and losses.
+* *Embodied water* from accelerator energy, as embodied carbon is in CAIEC.
 
-## 1.5 Adopted Factors {#adopted-factors}
+The three volumes add up to *total water consumption*. We report a separate scarcity-weighted result alongside each volume, and §8.1 gives the equations used.
 
-| Factor | GPU-served | TPU-served | Applied to | § |
+## 1.5 Adopted factors {#adopted-factors}
+
+These are the central values. Section 9 shows the effect of using alternative factors.
+
+| Factor | GPU-served | TPU-served | Applies to | § |
 | :---- | ----: | ----: | :---- | :---- |
-| On-site water, WUE | 0.54 L/kWh | 0.54 L/kWh | IT energy | 3 |
-| Generation water, EWIF | 1.27 L/kWh | 1.27 L/kWh | Facility energy | 4 |
-| Embodied water, volume | 0.15 L/kWh | 0.24 L/kWh | Accelerator energy | 5 |
-| Embodied water, scarcity-weighted | 13.0 L world-eq/kWh | 20.9 L world-eq/kWh | Accelerator energy | 5 |
-| Scarcity factor, on-site and generation | 11.3 | 11.3 | Litres consumed | 6 |
-| Consumption share of withdrawal, on-site | 0.75 | 0.75 | Provider-reported withdrawal | 7 |
-: Adopted factors. Values apply to the central calculation; sensitivities are reported in §9. {#tbl-adopted-factors tbl-colwidths="[34,16,16,30,4]"}
+| On-site WUE | 0.54 L/kWh | 0.54 L/kWh | IT energy | 3 |
+| Generation EWIF | 1.27 L/kWh | 1.27 L/kWh | Facility energy | 4 |
+| Embodied water volume | 0.15 L/kWh | 0.24 L/kWh | Accelerator energy | 5 |
+| Scarcity-weighted embodied water | 13.0 L world-eq/kWh | 20.9 L world-eq/kWh | Accelerator energy | 5 |
+| On-site and generation scarcity factor | 11.3 | 11.3 | Litres consumed | 6 |
+| On-site consumption share of withdrawal | 75% | 75% | Provider-reported withdrawal | 7 |
+: Adopted factors. {#tbl-adopted-factors tbl-colwidths="[34,16,16,30,4]"}
 
-# 2. Scope and Boundary {#scope-and-boundary}
+# 2. Scope and boundary {#scope-and-boundary}
 
 ## 2.1 Metric {#headline-metric}
 
-The headline metric is **freshwater consumption**: water withdrawn and not returned to its source, mostly through evaporation, in litres. Saline water and reclaimed wastewater count as zero, in line with ISO 14046 and Electricity Maps [@iso14046; @electricitymaps2026water]. Withdrawal is reported as a secondary figure where it can be derived (§7).
+We report freshwater consumption in litres. This measures water that is withdrawn from a source and never returned, usually because of evaporation. Saline water and reclaimed wastewater count as zero under the conventions we use, based on ISO 14046 and Electricity Maps [@iso14046; @electricitymaps2026water]. Section 7 explains when on-site withdrawal can also be reported.
 
-Results are location-based. Replenishment projects, water credits and "avoided water" from contracted renewable electricity are not netted against consumption. Providers may report them separately.
+The inventory uses a location-based approach. Providers may report replenishment projects, water credits and estimated water savings from contracted renewables separately, but none reduces the consumption recorded here.
 
-## 2.2 Included Components {#included-components}
+## 2.2 Included components {#included-components}
 
 | Component | Also called | Basis | § |
 | :---- | :---- | :---- | :---- |
 | On-site water | Scope 1, direct | Cooling-water consumption at the data center, including behind-the-meter generation | 3 |
-| Generation water | Scope 2, indirect | Water consumed by power plants supplying grid electricity, traced through imports | 4 |
-| Embodied water | Scope 3, embodied | Water consumed to manufacture accelerators and their memory | 5 |
+| Generation water | Scope 2, indirect | Water consumed by plants supplying grid electricity, including imports traced to their source | 4 |
+| Embodied water | Scope 3, embodied | Water consumed in manufacturing accelerators and their memory | 5 |
 : Components included in the boundary. {#tbl-included-components tbl-colwidths="[18,18,58,6]"}
 
 The component names follow ITU-T L.1801 [@itu2026l1801]. The Scope 1, 2 and 3 labels used by Li et al. and by the Water Scopes initiative refer to the same components [@li2025thirsty; @waterscopes2026].
 
-## 2.3 Excluded Sources {#excluded-sources}
+## 2.3 Excluded sources {#excluded-sources}
 
-* **Upstream fuel supply water**, such as water used in gas extraction, is excluded from generation water, following Electricity Maps' operational boundary [@electricitymaps2026water].
-* **Data center construction water** is not quantified in this version.
-* **End-of-life water** in hardware life-cycle data is excluded. ADEME's own text states that end-of-life water could not be modelled, and its values are an order of magnitude larger than manufacturing [@ademe2026gpu; @falk2025a100].
-* **Mining and raw-material water** outside the semiconductor supply chain is captured only through the scarcity-weighted embodied factor (§5.2).
+* Upstream fuel supply water, such as water used in gas extraction, is excluded from generation water, following Electricity Maps' operational boundary [@electricitymaps2026water].
+* Data center construction water is not quantified in this version. This covers water used on the building site, for example for dust control and concrete work, and water embedded in construction materials such as cement and steel.
+* End-of-life water in hardware life-cycle data is excluded. ADEME states that end-of-life water use could not be modelled and sets it to zero, yet some of its results tables still show end-of-life water values larger than manufacturing, without comment [@ademe2026gpu]. Falk et al. exclude end-of-life water for the same reason: the life-cycle database values for that stage are subject to error [@falk2025a100]. We exclude it until it can be modelled reliably.
+* Mining and raw-material water outside the semiconductor supply chain is captured only through the scarcity-weighted embodied factor (§5.2).
 
-## 2.4 Inference and Inventory Footprints {#inference-and-inventory-footprints}
+## 2.4 Inference and inventory footprints {#inference-and-inventory-footprints}
 
-As in CAIEC, the **inference footprint** covers the water attributable to serving the customer's requests, and the **inventory footprint** adds the customer's allocated share of the provider's model development [@saig2026caiec; @gamazaychikov2026beyond]. Every reported figure states which footprint it is.
+The inference footprint covers water attributable to serving the customer's requests. The inventory footprint adds the customer's allocated share of model development, following CAIEC [@saig2026caiec; @gamazaychikov2026beyond]. Each figure in this report states which footprint it represents.
 
-# 3. On-Site Water {#on-site-water}
+# 3. On-site water {#on-site-water}
 
 ## 3.1 Basis {#wue-basis}
 
-Water usage effectiveness (WUE) is defined per kWh of IT equipment energy [@iso30134-9]. On-site water is therefore IT energy multiplied by WUE. Applying WUE to facility energy would overstate on-site water by the PUE. As a result, changing the PUE leaves on-site water unchanged and changes generation water only.
+Water usage effectiveness (WUE) is the annual water used on site, in litres, divided by the annual energy used by IT equipment, in kWh [@iso30134-9]. On-site water is therefore IT energy multiplied by WUE.
+
+Because WUE is a ratio to IT energy, it has to be multiplied by IT energy. Facility energy is IT energy multiplied by the PUE, so applying WUE to facility energy would overstate on-site water by the PUE: by 45% at CAIEC's default PUE of 1.45. For the same reason, PUE does not enter the on-site calculation. A change in PUE changes facility energy, and therefore generation water, but not on-site water. The physical link between PUE and WUE is handled by pairing the two defaults (§3.2).
 
 ## 3.2 Default {#default-wue}
 
-The default WUE is **0.54 L/kWh** of IT energy. It is LBNL's 2023 national total for US data center direct water, 66 billion litres, divided by IT electricity: 176 TWh of data center electricity less the 30% used outside IT equipment, or about 123 TWh [@lbnl2024datacenter].
+We use a default WUE of 0.54 L/kWh of IT energy. LBNL estimates that US data centers used 66 billion litres of water directly in 2023 and consumed 176 TWh of electricity; IT equipment accounted for about 123 TWh, after deducting the 30% used elsewhere in the facility. Dividing 66 billion litres by 123 TWh gives the default [@lbnl2024datacenter].
 
-LBNL defines WUE per IT kWh, but the national average it plots, just over 0.36 L/kWh through 2023, divides the same water by total electricity. Used against IT energy, that figure would understate on-site water by about a third. The default is paired with CAIEC's PUE of 1.45, which also comes from LBNL, so the two describe the same fleet: a low PUE often comes with evaporative cooling and a higher WUE [@lei2022climate].
+LBNL defines WUE per IT kWh, but the national average it plots, just over 0.36 L/kWh through 2023, divides the same water by total electricity. Used against IT energy, that figure would understate on-site water by about a third.
 
-For cooling towers, LBNL's WUE counts make-up water: evaporation, drift and blowdown. Blowdown is returned, so for that share the default overstates consumption by up to about 25%. The default is used without conversion and the bias is disclosed.
+The default is paired with CAIEC's PUE of 1.45, which also comes from LBNL, so the two describe the same fleet. The pairing matters because cooling design trades electricity for water. Evaporating water removes a great deal of heat for little electricity, so evaporative cooling allows a low PUE but consumes water. Air-cooled chillers and dry coolers reject heat without evaporation but need more electricity for compressors and fans, which raises the PUE. A low PUE therefore often comes with a higher WUE [@lei2022climate]. AI hardware cooled through sealed liquid loops uses little water at the rack, but the heat still has to leave the building, either by evaporation or through dry coolers that use more electricity [@amazon2026cooling].
 
-## 3.3 Evidence for the Default {#evidence-for-the-default}
+For cooling towers, LBNL counts all make-up water: the water added to replace what the tower loses. A tower loses water in three ways: evaporation, which carries the heat away; drift, small droplets carried out with the exhaust air; and blowdown, water drained on purpose to stop dissolved minerals from building up. Because blowdown returns to the water system, using the unadjusted WUE can overstate consumption by up to about 25%.
+
+## 3.3 Evidence for the default {#evidence-for-the-default}
 
 | Source | WUE (L/kWh IT) | Basis |
 | :---- | ----: | :---- |
-| LBNL, hyperscale aggregate, 2023 | 0.32 | Consumption |
-| LBNL, AI-specialized aggregate, 2023 | 0.61 | Consumption |
-| LBNL, midsize and colocation aggregate, 2023 | 0.67 | Consumption |
-| Google, fleet freshwater, 2023 and 2024 | 1.15 | Consumption [@google2025environmental] |
-| AWS, fleet, 2025 | 0.12 | Withdrawal [@amazon2026cooling] |
-| Equinix colocation fleet, 2025 | about 0.75 | Consumption, author calculation from withdrawal [@equinix2025data] |
-: On-site water evidence. LBNL aggregates are from LBNL (2024) Fig. 4.5. {#tbl-wue-evidence tbl-colwidths="[50,16,34]"}
+| LBNL hyperscale aggregate, 2023 | 0.32 | Consumption |
+| LBNL AI-specialized aggregate, 2023 | 0.61 | Consumption |
+| LBNL midsize and colocation aggregate, 2023 | 0.67 | Consumption |
+| Average of 12 US operators, 2024 | 0.57 | Consumption [@han2026zipcode] |
+| Google fleet freshwater, 2023 and 2024 | 1.15 | Consumption [@google2025environmental] |
+| AWS fleet, 2025 | 0.12 | Withdrawal [@amazon2026cooling] |
+| Equinix colocation fleet, 2025 | About 0.75 | Consumption, calculated from reported withdrawal [@equinix2025data] |
+: On-site water evidence. LBNL aggregates are from figure 4.5 of LBNL's 2024 report. {#tbl-wue-evidence tbl-colwidths="[50,16,34]"}
 
-The default lies within the range of operator data. LBNL's AI-specialized facilities pair the lowest PUE (1.14) with one of the highest WUEs, the trade-off between energy and water described by Lei and Masanet [@lei2022climate]. AI hardware cooled through sealed liquid loops uses little water at the rack, but the heat still has to be rejected, by evaporation or by dry coolers using more electricity [@amazon2026cooling].
+The default lies within the range of operator data. LBNL's AI-specialized facilities pair the lowest PUE (1.14) with one of the highest WUEs, the trade-off described in §3.2. Han et al. use the 12-operator average of 0.57 L/kWh for US data centers without their own disclosures; across 1,451 sites, their estimate comes to 0.45 L per kWh of facility electricity in 2024 [@han2026zipcode].
 
-## 3.4 Provider Data {#provider-data}
+## 3.4 Provider data {#provider-data}
 
-A provider WUE replaces the default only where it covers the capacity that serves the model. Fleet WUEs reported by hyperscalers cover owned sites, while frontier models are increasingly served from contracted third-party capacity whose water use is not reported. Each WUE is applied to the energy basis its source uses, and withdrawal-based WUEs (including those reported under the EU Delegated Regulation) are converted to consumption (§7) [@eu2024delegated].
+The fleet-wide WUEs reported by hyperscalers cover owned sites, but frontier models are increasingly served from contracted third-party capacity whose water use is not reported. A provider WUE is applied to the energy basis its source uses, and withdrawal-based WUEs (including those reported under the EU Delegated Regulation) are converted to consumption (§7) [@eu2024delegated].
 
-# 4. Electricity Generation Water {#generation-water}
+Use a provider's WUE only when it covers the facilities serving the model. When those facilities are unknown, which is the usual case for closed models, use the default of 0.54 L/kWh.
+
+# 4. Electricity generation water {#generation-water}
 
 ## 4.1 Default {#default-generation-factor}
 
-The default electricity water intensity factor (EWIF) is **1.27 L/kWh**: Electricity Maps' 2025 value for the contiguous United States, per kWh consumed, with imports traced to the plants that generated them [@electricitymaps2026brief]. Per kWh generated, the figure is 1.24 L/kWh. Excluding hydropower, it is 0.96 L/kWh, reported as a sensitivity.
+The default electricity water intensity factor (EWIF) is 1.27 L/kWh: Electricity Maps' 2025 value for the contiguous United States, per kWh consumed, with imports traced to the plants that generated them [@electricitymaps2026brief]. Per kWh generated, the figure is 1.24 L/kWh.
 
-Thermal plant factors draw on EIA plant-level cooling data (EIA-923 and EIA-860, 2024), with literature values where plant data are missing [@electricitymaps2026brief]. The factor is direct freshwater consumption: water returned to its source, seawater cooling and upstream fuel water are excluded.
+The sensitivity case excluding hydropower uses 0.96 L/kWh.
 
-## 4.2 Regional Factors {#regional-factors}
+Thermal plant factors draw on EIA plant-level cooling data (EIA-923 and EIA-860, 2024). Where plant data are missing, Electricity Maps uses published average values for each generation technology [@electricitymaps2026brief]. The factor is direct freshwater consumption: water returned to its source, seawater cooling and upstream fuel water are excluded.
 
-Where the serving region is known, the regional value replaces the national default.
+Generation water cannot be inferred from carbon. Among the plants supplying 1,451 US data centers in 2024, nuclear plants emitted no CO₂ but consumed a third of the cooling water attributed to the data centers, while wind, hydro and solar supplied 25% of their electricity with 0.24% of that water, excluding reservoir evaporation [@han2026zipcode].
+
+## 4.2 Regional factors {#regional-factors}
 
 | Zone | Generation-based | Consumption-based | Hydro share | Excluding hydro |
 | :---- | ----: | ----: | ----: | ----: |
-| United States (contiguous) | 1.24 | 1.27 | 5.9% | 0.96 |
+| Contiguous United States | 1.24 | 1.27 | 5.9% | 0.96 |
 | PJM (Virginia, Ohio) | 1.08 | 1.09 | 1.8% | 1.02 |
 | ERCOT (Texas) | 0.75 | 0.75 | 0.1% | 0.74 |
 | Midcontinent ISO | 1.34 | 1.36 | 2.2% | 1.31 |
@@ -331,115 +331,123 @@ Where the serving region is known, the regional value replaces the national defa
 | Arizona Public Service | 1.28 | 1.57 | 0.7% | 1.53 |
 | PacifiCorp West | 1.29 | 2.95 | 44.6% | 2.36 |
 | Bonneville Power Administration | 4.22 | 3.83 | 61.9% | 0.85 |
-: Electricity water intensity by zone, 2025, litres of freshwater per kWh. Source: Electricity Maps. {#tbl-regional-factors tbl-colwidths="[32,17,17,14,20]"}
+: Electricity Maps regional factors for 2025, in litres of freshwater per kWh. {#tbl-regional-factors tbl-colwidths="[32,17,17,14,20]"}
 
 Imported hydropower takes the importing zone's factor. With the exporting zone's factor, the California ISO excluding-hydro value would be about 0.40 and PacifiCorp West about 0.75 [@electricitymaps2026brief].
 
+Use the regional factor whenever the serving region is known.
+
 ## 4.3 Hydropower {#hydropower}
 
-Hydropower supplied 5.9% of the electricity consumed in the US in 2025 and accounted for 29% of generation water [@electricitymaps2026brief]. Electricity Maps assigns each zone's hydropower the net reservoir evaporation estimated by Grubert: the evaporation a reservoir adds over the evapotranspiration of the land it flooded, scaled by the zone's share of reservoir capacity [@grubert2016hydro]. Run-of-river plants consume little water.
+Hydropower supplied 5.9% of the electricity consumed in the US in 2025 and accounted for 29% of generation water [@electricitymaps2026brief]. Electricity Maps assigns each zone's hydropower the net reservoir evaporation estimated by Grubert: the evaporation a reservoir adds over the evapotranspiration of the land it flooded, scaled by the zone's share of reservoir capacity [@grubert2016hydro]. Run-of-river plants therefore consume little water.
 
-Because reservoirs often serve several purposes, the allocation is debated, and Electricity Maps publishes figures with and without hydropower. We adopt the figure with hydropower as the default and report the figure without it as a sensitivity.
+Electricity Maps publishes values with and without hydropower because reservoirs often serve several purposes. We include hydropower in the inventory and use the estimate excluding it as a sensitivity. Han et al. take a similar approach: their main estimates leave reservoir evaporation out, and they add it, using LBNL's factors, only for a national comparison [@han2026zipcode].
 
-## 4.4 Reconciliation With LBNL {#lbnl-reconciliation}
+## 4.4 Reconciliation with LBNL {#lbnl-reconciliation}
 
 LBNL reports 4.52 L/kWh for the US data center grid mix in 2023, and 4.35 L/kWh for the US overall [@lbnl2024datacenter]. This is 3.6 times the Electricity Maps value, but the two are built the same way for thermal plants. Both use EIA plant cooling data, count consumption and trace electricity between balancing authorities using EIA-930 [@siddik2024spatially].
 
 The difference is hydropower. LBNL's source assigns all open-water evaporation from a reservoir to hydropower where generation is the dam's primary purpose, with none to secondary purposes and no deduction for evaporation that would have occurred without the dam [@siddik2024spatially]. With thermal water at about 1 L/kWh in both, the hydropower term in the LBNL figure is about 3.4 L/kWh, or roughly 55 litres per hydro kWh against about 6 under the net method (author calculation).
 
-We adopt the Electricity Maps value as the default because it uses 2025 data and counts only the evaporation the reservoir adds. LBNL's value is reported as the upper sensitivity and the figure excluding hydropower as the lower. Siddik et al. present their own result with the same kind of bracket [@siddik2024spatially].
+We use Electricity Maps for the central estimate because it uses 2025 data and counts the evaporation the reservoir adds. LBNL provides the upper sensitivity, and excluding hydropower gives the lower. Siddik et al. use a similar range to present their own estimate [@siddik2024spatially].
 
-## 4.5 Behind-the-Meter Generation {#behind-the-meter}
+## 4.5 Behind-the-meter generation {#behind-the-meter}
 
-Some AI campuses are powered by on-site gas generation. Most behind-the-meter technologies, including reciprocating engines and simple-cycle turbines, consume little water, and on-site turbines are often dry-cooled. For carbon, CAIEC treats on-site gas as the conservative case [@saig2026caiec]. For water, the grid factor is the conservative case. Until providers disclose the share of serving load supplied on site, each metric takes its own conservative bound.
+Some AI campuses are now powered by on-site gas generation. Most behind-the-meter technologies, including reciprocating engines and simple-cycle turbines, consume little water, and on-site turbines are often dry-cooled. For carbon, CAIEC treats on-site gas as the conservative case [@saig2026caiec]. For water, the grid factor is the conservative case. Until providers disclose the share of serving load supplied on site, each metric takes its own conservative bound.
 
-# 5. Embodied Water {#embodied-water}
+# 5. Embodied water {#embodied-water}
 
-Embodied water has two factors with different sources and boundaries. The volume covers fab process water for the accelerator package. The scarcity-weighted factor covers the full cradle-to-gate supply chain. The second is therefore not the first multiplied by a scarcity factor.
+The volume estimate covers process water at the semiconductor factories that produce the accelerator package. The scarcity-weighted estimate draws on a separate assessment of the full cradle-to-gate supply chain. Multiplying the factory water volume by a scarcity factor would omit those upstream stages.
 
 ## 5.1 Volume {#embodied-volume}
 
-TSMC consumed 116.84 million m³ of water in 2024 and produced about 17 million 12-inch-equivalent wafers, or 6.9 m³ per wafer averaged across process nodes [@tsmc2025sasb]. An H100 package (an 814 mm² logic die, five active 8-high HBM3 stacks and a CoWoS interposer) uses about 0.16 wafer-equivalents of silicon after yield losses, or about 1,100 L of fab water (author calculation). Spread over the GPU's lifetime accelerator energy (§5.3), this gives **0.15 L/kWh**, with a range of about 0.1 to 0.3.
+TSMC consumed 116.84 million m³ of water in 2024 and produced about 17 million 12-inch-equivalent wafers, or 6.9 m³ per wafer averaged across process nodes [@tsmc2025sasb]. An H100 package (an 814 mm² logic die, five active 8-high HBM3 stacks and a CoWoS interposer) uses about 0.16 wafer-equivalents of silicon after yield losses, or about 1,100 L of factory water (author calculation). Spread over the GPU's lifetime accelerator energy (§5.3), this gives 0.15 L/kWh, with a range of about 0.1 to 0.3.
 
-An independent estimate of 64 million gallons of fab water for about 200,000 GB200 GPUs, including their share of CPUs and eight HBM3e stacks each, implies about 1,200 L per GPU, the same order [@semianalysis2026burgers].
+Much of a chip factory's water goes into ultrapure water, which rinses wafers between process steps and is far cleaner than drinking water. Producing it by reverse osmosis and deionization rejects part of the incoming water: a widely cited industry estimate puts the requirement at 1.4 to 1.6 litres of municipal water for each litre of ultrapure water [@james2024semiconductor]. TSMC's total covers the whole factory, so it already includes this step, and the ratio is not applied again. The rejected water is mostly discharged rather than evaporated, so it adds more to withdrawal than to consumption.
 
-The volume excludes the host server, water used to generate fab electricity, and mining. It applies TSMC's all-node average to memory and interposer silicon. It is therefore a lower bound.
+An independent estimate of 64 million gallons of factory water for about 200,000 GB200 GPUs, including their share of CPUs and eight HBM3e stacks each, implies about 1,200 L per GPU, the same order [@semianalysis2026burgers].
 
-## 5.2 Scarcity-Weighted {#embodied-scarcity}
+The volume is a lower bound: it excludes the host server, electricity generation for the factory and mining. For memory and interposer silicon, it uses TSMC's average across process nodes.
 
-ADEME's GPU life-cycle assessment reports manufacturing water for the H100 SXM card as 95.4 m³ world-equivalent under the original AWARE method, with end of life excluded [@ademe2026gpu]. It covers the full supply chain, including metals for the heatsink and power-plant cooling for fab electricity in Taiwan. Spread over the same lifetime energy, this gives **13.0 L** world-equivalent per kWh of accelerator energy.
+## 5.2 Scarcity-weighted {#embodied-scarcity}
 
-ADEME uses the original AWARE factors, under which Taiwan's factor is 2.61; AWARE 2.0 raises it to 6.88 [@boulay2018aware; @seitfudem2025aware]. ADEME's result is used as published, and the version difference is disclosed.
+ADEME's GPU life-cycle assessment reports manufacturing water for the H100 SXM card as 95.4 m³ world-equivalent under the original AWARE method, with end of life excluded [@ademe2026gpu]. World-equivalent means the volume is weighted by local water scarcity relative to the world average (§6.1). The assessment covers the full supply chain, including metals for the heatsink and power-plant cooling for factory electricity in Taiwan. Spread over the same lifetime energy, this gives 13.0 L world-equivalent per kWh of accelerator energy.
+
+ADEME used the original AWARE factor of 2.61 for Taiwan. AWARE 2.0 raised it to 6.88 [@boulay2018aware; @seitfudem2025aware]. We retain ADEME's published result and identify the AWARE version used.
 
 ## 5.3 Amortization {#amortization}
 
-Both factors are divided by lifetime accelerator energy, on the same basis as CAIEC's embodied carbon: a service life of 3 years, and an average accelerator power of 40% of the 700 W H100 TDP [@saig2026caiec]. Lifetime accelerator energy is 7,358 kWh per GPU. The factors apply to serving and development accelerator energy alike.
+To express manufacturing water per kWh, we divide each manufacturing estimate by lifetime accelerator energy. Based on industry reports and academic studies, CAIEC assumes a service life of 3 years and average power equal to 40% of the H100's 700 W thermal design power. That gives 7,358 kWh per GPU [@saig2026caiec].
 
-## 5.4 TPU-Served Models {#tpu-proxy}
+The factors apply to serving and development accelerator energy alike.
 
-No water data are published for TPUs. TPU-served factors are the GPU factors multiplied by ×1.61, the ratio of CAIEC's TPU and GPU embodied carbon intensities (145 ÷ 90 gCO₂e/kWh) [@saig2026caiec]. This gives 0.24 L/kWh and 20.9 L world-equivalent per kWh. It is a proxy, to be replaced when TPU water data are published.
+## 5.4 TPU-served models {#tpu-proxy}
 
-## 5.5 Known Gaps {#embodied-gaps}
+In the absence of published TPU water data, we scale the GPU factors by ×1.61. This is the ratio of CAIEC's embodied carbon intensities for TPUs and GPUs (145 ÷ 90 gCO₂e/kWh) [@saig2026caiec]. The resulting proxies are 0.24 L/kWh and 20.9 L world-equivalent per kWh of accelerator energy. Direct TPU water data would replace them.
 
-Neither factor covers the host server. CAIEC multiplies embodied carbon by 3.62 to add the host [@saig2026caiec]; that uplift is not applied to water because no water evidence exists for host components, and the effect is reported as a sensitivity (§9.2). Area-based life-cycle modelling may undercount stacked memory dies. Ren (personal communication) notes that a share below 1% is plausible for fab water alone but would rise if mining and other upstream stages were included.
+## 5.5 Known gaps {#embodied-gaps}
 
-# 6. Scarcity Weighting {#scarcity-weighting}
+Neither factor covers the host server. CAIEC multiplies embodied carbon by 3.62 to add the host [@saig2026caiec]; that uplift is not applied to water because no water evidence exists for host components, and the effect is reported as a sensitivity (§9.2). Area-based life-cycle modelling may undercount stacked memory dies. Ren (personal communication) notes that a share below 1% is plausible for factory water alone but would rise if mining and other upstream stages were included.
 
-## 6.1 Method and Default {#aware-factors}
+# 6. Scarcity weighting {#scarcity-weighting}
+
+## 6.1 Method and default {#aware-factors}
 
 Scarcity-weighted water uses AWARE 2.0, the WULCA consensus method aligned with ISO 14046 [@seitfudem2025aware; @iso14046]. A litre consumed where water is as scarce as the world average counts as one litre world-equivalent; a litre consumed in a more stressed basin counts as more. The result is reported in litres world-equivalent, next to every volume, and is never added to volumes or presented as physical water.
 
-The default factor for on-site and generation water is **11.3**, the AWARE 2.0 annual non-agricultural factor for the United States. The non-agricultural factor is used because the "unspecified" factor (33.7) is weighted by irrigation.
+For on-site and generation water, we use 11.3, the AWARE 2.0 annual US factor for non-agricultural use. The higher "unspecified" factor of 33.7 is driven by irrigation.
 
-The US average is close to the average for where AI capacity is located. Weighted by capacity across the 66 US sites in Epoch AI's frontier data center data (about 11 GW), the mean of state factors is 9.6, so the default is about 18% high (author calculation) [@epoch2026datacenters]. The average hides a wide spread: the median site's state factor is 1.6, while sites in states with factors above 10 (Texas, Nebraska, Arizona, Wyoming, Utah, New Mexico and North Dakota) hold 25% of capacity and 88% of the weighted total. A single national factor therefore overstates most sites and understates a few by up to 9 times.
+The US average is close to the average for where AI capacity is located. Weighted by capacity across the 66 US sites identified in Epoch AI's frontier data center data (about 11 GW of total capacity), the mean of state factors is 9.6. The national default of 11.3 is therefore about 18% higher than the capacity-weighted factor (author calculation) [@epoch2026datacenters]. The average hides a wide spread: the median site's state factor is 1.6, while sites in states with factors above 10 (Texas, Nebraska, Arizona, Wyoming, Utah, New Mexico and North Dakota) hold 25% of capacity and 88% of the weighted total. A single national factor therefore overstates most sites and understates a few by up to 9 times.
 
-## 6.2 Location of Weighting {#location-of-weighting}
+## 6.2 Location of weighting {#location-of-weighting}
 
-Each component is weighted where its water is consumed: on-site water at the data center, generation water at the power plants, and embodied water at the fabs. Generation water is not weighted at the data center's basin, because the plants are elsewhere [@wu2025scarf]. Until a plant-weighted factor is available, generation water uses the national (or grid-region) factor, disclosed as an approximation. Embodied water enters through ADEME's scarcity-weighted result (§5.2).
+For cooling, the relevant basin is the data center's. For generation, the relevant basins are those of the supplying plants, which can be elsewhere [@wu2025scarf]. Han et al. show what plant-level weighting involves: they trace each data center's generation water to the intake of each supplying plant and weight it with monthly county factors from AWARE-US [@han2026zipcode]. For manufacturing, ADEME's result accounts for scarcity at the factories and elsewhere in their supply chain (§5.2).
 
-## 6.3 Reconciliation With EF 3.1 {#ef31-reconciliation}
+Apply scarcity factors where the water is consumed. Until a plant-weighted factor is available for closed-model serving, we use the national or grid-region factor for generation water and identify it as an approximation.
+
+## 6.3 Reconciliation with EF 3.1 {#ef31-reconciliation}
 
 Life-cycle assessments built on the EU Environmental Footprint method (EF 3.1) use the original AWARE factors [@boulay2018aware]. The US non-agricultural factor there is 9.09, so recomputing on-site and generation results with EF 3.1 factors scales them by 0.80. A factor swap rarely closes the gap alone: the AWARE version, the sector factor, the electricity dataset and the treatment of on-site cooling water all need checking before comparing results.
 
 # 7. Withdrawal {#withdrawal}
 
-Withdrawal is reported as a secondary figure for on-site water only. Generation withdrawal is not derived, because Electricity Maps provides consumption.
+We report withdrawal separately for on-site water. Electricity Maps supplies consumption data, so we do not estimate generation withdrawal.
 
-Where a provider reports withdrawal without its own ratio, a consumption share of 0.75 converts it to consumption. Disclosed ratios support this value: Google's data centers consumed 78% of the water they withdrew in 2025, and Equinix 76% [@google2026environmental; @equinix2025data]. Meta's ratio is 0.72 and Microsoft's 0.62 [@meta2025data; @microsoft2026report].
+Where a provider reports withdrawal without its own ratio, a consumption share of 75% converts it to consumption. Disclosed ratios support this value: Google's data centers consumed 78% of the water they withdrew in 2025, Equinix's 76%, Meta's 72% and Microsoft's 62% [@google2026environmental; @equinix2025data; @meta2025data; @microsoft2026report]. Han et al. report that data centers typically consume 70–90% of the water they withdraw [@han2026zipcode].
 
-At the default, on-site withdrawal equals on-site water, because LBNL's WUE already counts make-up water (§3.2). Dividing it by 0.75 would count blowdown twice. The ratio is applied to derive withdrawal only when on-site water comes from a consumption-based WUE.
+With the LBNL default, reported on-site withdrawal equals the on-site water estimate, because LBNL already includes blowdown in make-up water (§3.2). Dividing that figure by 75% would count blowdown twice. Use the ratio to derive withdrawal only when the WUE measures consumption.
 
-# 8. Assembled Calculation {#assembled-calculation}
+# 8. Water footprint calculation {#assembled-calculation}
 
-## 8.1 Calculation Steps {#calculation-steps}
+## 8.1 Calculation steps {#calculation-steps}
 
-1. **Energies from CAIEC:** serving accelerator energy $E_{\mathrm{acc}}$, development accelerator energy $E_{\mathrm{dev}}=dE_{\mathrm{acc}}$, IT energy $E_{\mathrm{IT}}=E_{\mathrm{acc}}hi+E_{\mathrm{dev}}h$ and facility energy $E_{\mathrm{fac}}=E_{\mathrm{IT}}p$ [@saig2026caiec].
-2. **On-site water:** $W_1=E_{\mathrm{IT}}\times\mathrm{WUE}$, with WUE = 0.54 L/kWh by default.
-3. **Generation water:** $W_2=E_{\mathrm{fac}}\times\mathrm{EWIF}$, with EWIF = 1.27 L/kWh by default.
-4. **Embodied water:** $W_3=(E_{\mathrm{acc}}+E_{\mathrm{dev}})\times w_{\mathrm{emb}}$, with $w_{\mathrm{emb}}$ = 0.15 L/kWh GPU-served and 0.24 L/kWh TPU-served.
-5. **Reported water consumption:** $W=W_1+W_2+W_3$.
-6. **Scarcity-weighted water:** $W_4=W_1CF_{\mathrm{site}}+W_2CF_{\mathrm{gen}}+(E_{\mathrm{acc}}+E_{\mathrm{dev}})\times w_{\mathrm{emb,AWARE}}$, with $CF$ = 11.3 and $w_{\mathrm{emb,AWARE}}$ = 13.0 L world-eq/kWh GPU-served.
+1. Energies from CAIEC: serving accelerator energy $E_{\mathrm{acc}}$, development accelerator energy $E_{\mathrm{dev}}=dE_{\mathrm{acc}}$, IT energy $E_{\mathrm{IT}}=E_{\mathrm{acc}}hi+E_{\mathrm{dev}}h$ and facility energy $E_{\mathrm{fac}}=E_{\mathrm{IT}}p$ [@saig2026caiec].
+2. On-site water: $W_1=E_{\mathrm{IT}}\times\mathrm{WUE}$, with WUE = 0.54 L/kWh by default.
+3. Generation water: $W_2=E_{\mathrm{fac}}\times\mathrm{EWIF}$, with EWIF = 1.27 L/kWh by default.
+4. Embodied water: $W_3=(E_{\mathrm{acc}}+E_{\mathrm{dev}})\times w_{\mathrm{emb}}$, with $w_{\mathrm{emb}}$ = 0.15 L/kWh GPU-served and 0.24 L/kWh TPU-served.
+5. Reported water consumption: $W=W_1+W_2+W_3$.
+6. Scarcity-weighted water: $W_4=W_1CF_{\mathrm{site}}+W_2CF_{\mathrm{gen}}+(E_{\mathrm{acc}}+E_{\mathrm{dev}})\times w_{\mathrm{emb,AWARE}}$, with $CF$ = 11.3 and $w_{\mathrm{emb,AWARE}}$ = 13.0 L world-eq/kWh GPU-served.
 
 Uncertainty follows CAIEC: the relative standard deviation of energy is applied to each water result, and the serving and development legs are added linearly [@saig2026caiec].
 
-## 8.2 Worked Example {#worked-example}
+## 8.2 Worked example {#worked-example}
 
 Assume serving accelerator energy of 80.3 MWh on GPU-served hardware, as in CAIEC's worked example, with d = 1.6 and the default factors: WUE 0.54 L/kWh, EWIF 1.27 L/kWh, embodied 0.15 L/kWh and 13.0 L world-eq/kWh, and a scarcity factor of 11.3.
 
-| Term | Calculation | Inventory (m³) | Inference (m³) |
+The inference column covers serving energy only.
+
+| Term | Inventory calculation | Inventory | Inference |
 | :---- | :---- | ----: | ----: |
-| On-site water | IT energy 325.2 MWh × 0.54 L/kWh | 175.6 | 71.5 |
-| Generation water | Facility energy 471.6 MWh × 1.27 L/kWh | 598.9 | 244.0 |
-| Embodied water | Accelerator energy 208.8 MWh × 0.15 L/kWh | 31.3 | 12.0 |
-| **Water consumption** |  | **805.8** | **327.6** |
-| Scarcity-weighted water (m³ world-eq) | (175.6 + 598.9) × 11.3 + 208.8 MWh × 13.0 L/kWh | 11,466 | 4,609 |
-: Worked example. Inference columns use serving energy only. {#tbl-worked-example tbl-colwidths="[24,44,16,16]"}
+| On-site water (m³) | 325.2 MWh IT × 0.54 L/kWh | 175.6 | 71.5 |
+| Generation water (m³) | 471.6 MWh facility × 1.27 L/kWh | 598.9 | 244.0 |
+| Embodied water (m³) | 208.8 MWh accelerator × 0.15 L/kWh | 31.3 | 12.0 |
+| Water consumption (m³) | Sum of the 3 components | 805.8 | 327.6 |
+| Scarcity-weighted water (m³ world-eq) | (175.6 + 598.9) × 11.3 + 208.8 MWh × 13.0 L world-eq/kWh | 11,466 | 4,609 |
+: Worked example. {#tbl-worked-example tbl-colwidths="[24,44,16,16]"}
 
-::: {.callout-important title="Key finding" icon=false}
-Generation water is 74% of water consumption, on-site water 22% and embodied water 4%. On the scarcity-weighted result, embodied water rises to 24%, because fabs and their supply chains are in more water-stressed regions. Model development accounts for 478.2 m³ of the 805.8 m³ inventory footprint.
-:::
+Electricity generation accounts for 74% of the 805.8 m³ inventory footprint, on-site cooling for 22% and hardware manufacturing for 4%. Manufacturing accounts for 24% of the scarcity-weighted result, reflecting water stress in the regions where chip factories and their suppliers operate. Model development contributes 478.2 m³ to the inventory.
 
-## 8.3 Per-Session Illustration {#per-session-illustration}
+## 8.3 Per-session illustration {#per-session-illustration}
 
 The CLEER Dashboard reports facility energy of 1.623 Wh for a typical GPT-4o chat session (inference only). At the default factors, this session consumes 0.60 mL on site, 2.06 mL at power plants and 0.10 mL in manufacturing, a total of 2.77 mL. Its scarcity-weighted water is 38.9 mL world-equivalent.
 
@@ -447,77 +455,156 @@ For comparison, Google reports 0.26 mL for the median Gemini Apps text prompt [@
 
 # 9. Uncertainty {#uncertainty}
 
-## 9.1 Energy Uncertainty {#energy-uncertainty}
+## 9.1 Energy uncertainty {#energy-uncertainty}
 
-Water results take the relative standard deviation of the energy they are calculated from, as CAIEC's carbon results do. The water factors are applied as constants. Their uncertainty is assessed through the scenarios below and is not combined into a single interval.
+For each component, we apply the relative standard deviation of its underlying energy estimate, as CAIEC does for carbon. We hold water factors constant in that calculation and test them separately through the scenarios below. We do not combine the two sources of uncertainty into a single interval.
 
-## 9.2 Sensitivity Scenarios {#sensitivity-scenarios}
+## 9.2 Sensitivity scenarios {#sensitivity-scenarios}
 
-Effects are measured on the reference inventory (Annex E.3), with one factor changed at a time.
+Each scenario changes one factor in the reference inventory defined in Annex D.3.
 
-| Scenario | Change | Water consumption | Scarcity-weighted |
+| Scenario | Change | Water consumption | Scarcity-weighted water |
 | :---- | :---- | ----: | ----: |
-| Generation water excluding hydropower | EWIF 1.27 → 0.96 L/kWh | −18% | −13% |
-| Generation water, LBNL method | EWIF 1.27 → 4.52 L/kWh | +188% |  |
-| Hyperscale WUE | WUE 0.54 → 0.32 L/kWh | −9% |  |
-| AI-specialized WUE | WUE 0.54 → 0.61 L/kWh | +3% |  |
-| Google fleet WUE | WUE 0.54 → 1.15 L/kWh | +24% |  |
+| Generation excluding hydro | EWIF 1.27 → 0.96 L/kWh | −18% | −13% |
+| Generation using LBNL method | EWIF 1.27 → 4.52 L/kWh | +188% |  |
+| Hyperscale WUE | 0.54 → 0.32 L/kWh | −9% |  |
+| AI-specialized WUE | 0.54 → 0.61 L/kWh | +3% |  |
+| Google fleet WUE | 0.54 → 1.15 L/kWh | +24% |  |
 | Dry or closed-loop heat rejection | WUE 0.54 → 0 | −22% |  |
-| Six-year hardware life | 3 → 6 years | −3% |  |
-| Host server in embodied water, low | × 1.8 |  | +23% |
-| Host server in embodied water, high | × 3.62 |  | +77% |
+| 6-year hardware life | 3 → 6 years | −3% |  |
+| Host server included, low estimate | Embodied water × 1.8 |  | +23% |
+| Host server included, high estimate | Embodied water × 3.62 |  | +77% |
 | AI-capacity-weighted scarcity factor | 11.3 → 9.6 |  | −11% |
 : Sensitivity of the reference inventory to individual factors. {#tbl-sensitivity tbl-colwidths="[36,28,18,18]"}
 
-The hydropower convention is the largest single choice: between the lower and upper sensitivity, water consumption differs by a factor of about 3.5. Changes to WUE move the result by less, because generation water is the larger component. Embodied water matters more on the scarcity-weighted result than on volume.
+Hydropower accounting has the largest effect among the scenarios tested. The upper estimate of water consumption is about 3.5 times higher than the lower estimate. Changes in WUE have a smaller effect because on-site cooling accounts for less water than electricity generation. Embodied water assumptions affect the scarcity-weighted result more than the physical volume.
 
-# 10. Interpretation and Limitations {#interpretation-and-limitations}
+# 10. Comparison with published estimates {#comparison-with-published-estimates}
 
-### Annual Averages {#annual-averages}
+Published estimates of water per request span more than 2 orders of magnitude. Much of the variation comes from differences in the components included, the electricity water factor and the energy assumed per request. The comparisons below identify each estimate's boundary and, where possible, put the methods on a common energy basis.
 
-All factors are annual. Evaporative cooling is concentrated in hot hours, and AI load may coincide with them. For an inventory, annual factors are appropriate; for local impact on water systems, they understate peaks [@han2026smallbottle].
+## 10.1 Per-request figures {#per-request-figures}
 
-### Unknown Serving Location {#unknown-serving-location}
+A question mark indicates that the source does not identify whether it includes the component.
 
-Closed-model providers rarely disclose where a request is served. National defaults overstate water for most sites and understate it for sites in the most stressed regions (§6.1).
+| Source | Reported figure | On-site | Generation | Embodied | Scarcity | Basis |
+| :---- | :---- | :---: | :---: | :---: | :---- | :---- |
+| OpenAI (Altman) | 0.32 mL per average ChatGPT query | ? | ? | ? | No | Boundary undisclosed. 0.34 Wh per query |
+| Google, Gemini Apps | 0.26 mL per median text prompt | Yes | No | No | No | Fleet WUE of 1.15 L/kWh applied to IT energy. 0.24 Wh per prompt |
+| Mistral, Le Chat | 45 mL per 400-token response | Yes | Yes | Yes | No | Life-cycle assessment using Water Consumption Potential |
+| Li et al. | 10–50 mL per response | Yes | Yes | No | No | GPT-3, WRI US generation factor |
+| Jegham et al. | About 2 mL per short GPT-4o query (author calculation) | Yes | Yes | No | No | WUE 0.30 L/kWh. Source water 4.35 L/kWh |
+| Sharma et al. | 0.6–17 mL per GPT-4o prompt | Yes | Yes | No | Aqueduct | Generation 1.80 L/kWh. Base case excludes hydropower |
+| EcoLogits | 6.11 mL per email-length GPT-5.5 task | Yes | Yes | No | No | Energy from model size; provider WUE; country electricity factors |
+| This calculation | 2.77 mL per typical GPT-4o chat session | Yes | Yes | Yes | Yes, 38.9 mL world-eq | About 8,500 tokens per session (§8.3) |
+: Published per-request water figures and their boundaries. {#tbl-comparison tbl-colwidths="[14,22,8,10,9,11,26]"}
+
+### OpenAI {#comparison-openai}
+
+Sam Altman's 2025 blog post states that an average ChatGPT query uses about 0.34 Wh and 0.000085 gallons of water, about 0.32 mL [@altman2025gentle]. The post does not say what the figure includes, and OpenAI publishes no water data [@politifact2026almonds]. In September 2026, Altman compared 38,000 queries to the water for one California almond; PolitiFact rated the comparison Mostly False, because the almond figure includes rainfall and the query figure cannot be checked [@politifact2026almonds]. Divided by the stated energy, the figure is 0.94 L per kWh, close to an on-site WUE alone. At this calculation's default factors, 0.34 Wh of facility energy corresponds to 0.58 mL, of which 0.13 mL is on site.
+
+### Google {#comparison-google}
+
+Google's measurement of Gemini Apps reports 0.26 mL for the median text prompt [@google2025environmental]. It covers on-site water only: Google's fleet freshwater WUE of 1.15 L/kWh (Category 2) applied to the prompt's energy excluding data center overhead. Google's energy measurement covers the full serving stack. At this calculation's default factors, the same 0.24 Wh corresponds to 0.41 mL, of which 0.09 mL is on site. The on-site part is lower than Google's because Google's fleet WUE is about twice the LBNL default; the total is higher because generation water is included.
+
+### Mistral {#comparison-mistral}
+
+Mistral's life-cycle assessment of Mistral Large 2, carried out with Carbone 4 and ADEME, reports 45 mL of water for a 400-token Le Chat response and 281,000 m³ for training and 18 months of use [@mistral2025lca]. It is the only provider figure that includes hardware manufacturing. The indicator is Water Consumption Potential from life-cycle databases, which covers the full supply chain of every input, so it is not directly comparable with operational consumption.
+
+### Academic estimates and tools {#comparison-academic}
+
+Li et al. estimated 10–50 mL per GPT-3 response including generation water [@li2025thirsty]. Jegham et al., co-authored by one of this report's authors, use provider-specific multipliers with generation water of 4.35 L/kWh, LBNL's US figure [@jegham2025hungry]. Sharma et al. use 1.80 L/kWh, a thermoelectric-only average, and apply Aqueduct baseline water stress weights [@sharma2026hidden].
+
+EcoLogits publishes per-request water through an open calculator. It estimates server energy from the model's active parameters and output tokens, then applies an on-site WUE for each provider and an off-site factor for the country's electricity mix, following the World Resources Institute's method. It does not model manufacturing water or scarcity [@ecologits].
+
+Han et al. estimate water for 1,451 US data centers in 2024 rather than per request, tracing on-site and generation water to their source watersheds month by month [@han2026zipcode]. Their generation water counts only the cooling water that thermal plants report to the EIA, mainly plants with at least 100 MW of steam-electric capacity, and excludes reservoir evaporation.
+
+## 10.2 Water per kWh of facility energy {#water-per-facility-kwh}
+
+Expressing each method in litres per kWh of facility energy holds energy use constant and isolates the effect of the water factors.
+
+| Method | On-site | Generation | Embodied | Total (L/facility kWh) |
+| :---- | ----: | ----: | ----: | ----: |
+| OpenAI, implied |  |  |  | 0.94 (boundary undisclosed) |
+| Google, Gemini Apps | About 1.08 | 0 | 0 | 1.08 |
+| Han et al., 1,451 US data centers, 2024 | 0.45 | 0.67 | 0 | 1.12 |
+| This calculation | 0.37 | 1.27 | 0.06 | 1.71 |
+| Sharma et al., base case | 0.17 | 1.80 | 0 | 1.97 |
+| Jegham et al., Azure multipliers | 0.27 | 4.35 | 0 | 4.62 |
+| LBNL national figures | 0.38 | 4.52 | 0 | 4.90 |
+| Sharma et al., including reservoir evaporation | 0.17 | 7.60 | 0 | 7.77 |
+: Water per kWh of facility energy by method. This calculation's on-site and embodied values are converted with CAIEC's GPU-served uplifts; Han et al.'s values are their 2024 totals divided by facility electricity (author calculation). {#tbl-per-facility-kwh tbl-colwidths="[40,14,15,13,18]"}
+
+At a common energy use, the highest estimate is about 8 times the lowest. The generation factor explains nearly all of the spread, chiefly through the treatment of hydropower (§4.3). Han et al.'s generation value is lower than ours mainly because of its narrower plant coverage and the exclusion of reservoir evaporation. Estimates limited to on-site water omit about 78% of this calculation's total. Google explicitly reports on-site water. OpenAI's implied figure is comparable in magnitude, but its boundary is undisclosed.
+
+## 10.3 Provider disclosures {#provider-disclosures}
+
+| Provider | Published metric | Value | Basis | Generation water | Coverage |
+| :---- | :---- | :---- | :---- | :---- | :---- |
+| Google | Fleet freshwater WUE (Category 2) | 1.15 L/kWh (2023–2024) | Consumption per IT kWh | Excluded from per-prompt figure | Google data centers |
+| Microsoft | Global average WUE | 0.27 L/kWh (FY25) | Unspecified in summary report | Unreported | Owned data centers |
+| Meta | Annual data center WUE | 0.14 L/kWh (2025) | Consumption per IT kWh in 2026 report. Withdrawal in 2025 data index | 3.98 L/kWh, location-based (author calculation) | Owned data centers |
+| AWS | Global WUE | 0.12 L/kWh (2025) | Withdrawal per IT kWh | Unreported | AWS data centers. Regional figures for 17 regions |
+| Equinix | WUE | 0.91 L/kWh (2025) | Withdrawal per IT kWh | Unreported | Colocation fleet |
+| OpenAI | Per query | 0.32 mL | Undisclosed | Undisclosed | Average ChatGPT query |
+| Mistral | Per response and life cycle | 45 mL and 281,000 m³ | Life-cycle Water Consumption Potential | Included | Mistral Large 2, Le Chat |
+: Provider water disclosures. {#tbl-provider-disclosures tbl-colwidths="[10,17,15,22,18,18]"}
+
+The disclosures differ in measurement basis and facility coverage [@google2025environmental; @microsoft2026report; @meta2026report; @meta2025data; @amazon2026cooling; @equinix2025data; @mistral2025lca; @altman2025gentle].
+
+* AWS and Equinix report withdrawal. Google and Meta report consumption, although Meta's 2025 data index defined WUE as withdrawal. Its 2026 report uses consumption and gives the same historical values. Compare WUEs on a common basis (§7).
+* Operator fleet WUEs cover owned sites. Frontier models increasingly run on third-party capacity for which water data is unavailable. A fleet WUE can therefore be applied to a model only after checking where it is served (§3.4).
+* Of the providers listed, only Meta reports water associated with purchased electricity. It also reports a market-based figure that credits contracted renewables. We use location-based figures (§2.1).
+* Google publishes energy and water per prompt and explains the calculation. OpenAI publishes both figures without the method. We found no per-request water estimate for AI serving from Anthropic or Microsoft.
+
+# 11. Interpretation and limitations {#interpretation-and-limitations}
+
+### Annual averages {#annual-averages}
+
+All factors are annual. Evaporative cooling is concentrated in hot hours, and AI load may coincide with them. Across 1,451 US data centers in 2024, water consumption peaked in August at 1.26 times the monthly average, and on-site water at 1.41 times; at individual source watersheds, July and August averaged about 35% above the average month [@han2026zipcode]. For an inventory, annual factors are appropriate. For local impact on water systems, they understate peaks [@han2026smallbottle]. Because the summer peak coincides with the months when local scarcity factors are highest, an annual scarcity factor is also likely to understate the scarcity-weighted result [@han2026zipcode].
+
+### Unknown serving location {#unknown-serving-location}
+
+Closed-model providers rarely identify where they serve a request. A national scarcity factor overstates scarcity-weighted water for most sites in the US sample and understates it at sites in the most water-stressed regions (§6.1). The local effect also depends on where the water would have flowed: Han et al. find that consumption at the source watersheds of 1,451 US data centers reduces streamflow in 3,849 downstream watersheds home to 42.2 million people [@han2026zipcode]. Estimates for closed models cannot reach that level of detail until providers disclose where requests are served.
 
 ### Reporting {#reporting}
 
-The on-site figure is shown next to the total, so that results can be compared with provider disclosures, which are usually on-site only. Results should not be presented as drinking water: most on-site water is potable, but generation and embodied water are not.
+Report on-site water alongside total consumption so readers can compare it with provider disclosures, which usually cover on-site water alone. Describe the total as freshwater consumption. Most on-site water is potable, but generation and embodied water are not necessarily.
 
-### No Household Equivalents {#no-household-equivalents}
+### Everyday comparisons {#everyday-comparisons}
 
-Comparisons such as "bottles per prompt" mix withdrawal and consumption, and on-site and total, and are not used.
+Everyday measures, such as a teaspoon or a 500 mL bottle, can help readers grasp scale. Use them only for freshwater consumption, and state which components the figure includes. Do not compare a withdrawal figure with a consumption figure, or an on-site figure with a total.
 
-### Evolving Evidence {#evolving-evidence}
+### Evolving evidence {#evolving-evidence}
 
-Electricity Maps values may be revised when EIA publishes 2025 plant data. The GSF SWI specification is still in development. Factors will be updated as evidence improves, and every change is recorded in Annex E.
+Electricity Maps may revise its factors when EIA publishes 2025 plant data. The GSF SWI specification is still in development. We will update factors as evidence improves and record each change in Annex D.
 
-# Annex A. Alignment With Existing Frameworks {#annex-a.-alignment-with-existing-frameworks}
+# Acknowledgements {#acknowledgements .unnumbered}
 
-| Framework | Status | How it is used |
+We thank the following contributors for reviewing the methodology.
+
+* [Ryan Sholin](https://www.linkedin.com/in/ryansholin/) of [Electricity Maps](https://www.electricitymaps.com) for advising on electricity water intensity data, and Electricity Maps for supplying the [generation water factors](https://app.electricitymaps.com/docs/reference/sustainability/water-intensity).
+* [Shaolei Ren](https://shaoleiren.github.io/), Professor of Electrical and Computer Engineering at the University of California, Riverside, for advising on the basis of on-site water estimates, hydropower allocation and supply-chain water.
+* The [Green Software Foundation](https://greensoftware.foundation/)'s [Software Water Intensity (SWI)](https://greensoftware.foundation/standards/swi/) Standard Working Group, of which Sustainable AI Group is a member, for providing feedback. The group's specification is still in development and has yet to be published.
+* [Anne Kehlhofer](https://www.linkedin.com/in/anne-karin-kehlhofer-839b437/), Global Director, ESG, at [Xero](https://www.xero.com/), for reviewing the methodology from the perspective of a company preparing an inventory.
+
+Their input does not imply endorsement of the methodology or its results.
+
+# Annex A. Alignment with existing frameworks {#annex-a.-alignment-with-existing-frameworks}
+
+| Framework | Status | Use in this calculation |
 | :---- | :---- | :---- |
-| ISO 14046 | Published standard | Consumption definition; saline and returned water excluded [@iso14046] |
+| ISO 14046 | Published standard | Defines consumption and excludes saline and returned water [@iso14046] |
 | AWARE 2.0 | Peer-reviewed method | Scarcity weighting [@seitfudem2025aware] |
 | ITU-T L.1801 | Published recommendation | Component names and life-cycle stages [@itu2026l1801] |
-| ISO/IEC 30134-9 and EN 50600-4-9 | Published standards | WUE per IT kWh, as consumption [@iso30134-9; @en50600-4-9] |
-| EU Delegated Regulation 2024/1364 | In force | Reported WUE is water input, treated as withdrawal [@eu2024delegated] |
-| GSF Software Water Intensity | In development | Three components and per-kWh structure; SAIG is a working-group member; no conformance claimed |
-| Water Scopes (WRI and CEO Water Mandate) | Published guidance | Scope labels used as aliases [@waterscopes2026] |
+| ISO/IEC 30134-9 and EN 50600-4-9 | Published standards | WUE per IT kWh, on a consumption basis [@iso30134-9; @en50600-4-9] |
+| EU Delegated Regulation 2024/1364 | In force | Reported WUE measures water input, which we treat as withdrawal [@eu2024delegated] |
+| GSF Software Water Intensity | In development | 3 components and per-kWh structure. SAIG participates in the working group and makes no claim of conformance |
+| Water Scopes (WRI and CEO Water Mandate) | Published guidance | Alternative scope labels [@waterscopes2026] |
 | GHG Protocol Scope 3 Standard | Published standard | Inference and inventory footprints, as in CAIEC [@ghgp_scope3] |
 : Alignment with existing frameworks. {#tbl-alignment tbl-colwidths="[30,20,50]"}
 
-# Annex B. Comparison With Other Estimates {#annex-b.-comparison-with-other-estimates}
-
-| Estimate | On-site | Generation | Embodied | Scarcity | Note |
-| :---- | :---: | :---: | :---: | :---: | :---- |
-| This calculation | Yes | Yes | Yes | Yes | Generation 1.27 L/kWh, net hydropower |
-| Google, Gemini Apps [@google2025environmental] | Yes | No | No | No | 0.26 mL per median prompt |
-| Li et al. [@li2025thirsty] | Yes | Yes | No | No | WRI-family generation factors |
-| LBNL [@lbnl2024datacenter] | Yes | Yes | No | No | Generation 4.52 L/kWh, gross hydropower |
-: Coverage of other AI water estimates. {#tbl-comparison tbl-colwidths="[30,10,12,10,10,28]"}
-
-# Annex C. Symbols and Units {#annex-c.-symbols-and-units}
+# Annex B. Symbols and units {#annex-b.-symbols-and-units}
 
 | Symbol | Meaning | Unit |
 | :---- | :---- | :---- |
@@ -531,11 +618,11 @@ Electricity Maps values may be revised when EIA publishes 2025 plant data. The G
 | $CF$ | AWARE characterization factor | L world-eq per L |
 : Symbols and units. {#tbl-symbols tbl-colwidths="[16,54,30]"}
 
-# Annex D. Data Tables {#annex-d.-data-tables}
+# Annex C. Data tables {#annex-c.-data-tables}
 
 Every value in this report is stored once in the `data/` folder of the report repository, with the sections where it appears. `scripts/caiwc.py` recalculates the worked example, the per-session illustration, the sensitivities and the reference inventory, and checks that the report text shows each value as stored. CLEER Manager reads these tables to build the CLEER Dashboard and licensee files.
 
-# Annex E. Version History {#annex-e.-version-history}
+# Annex D. Version history {#annex-d.-version-history}
 
 {{< include _changelog.qmd >}}
 
