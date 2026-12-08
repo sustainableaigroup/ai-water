@@ -26,7 +26,7 @@ Every value is stored once in [`data/`](data/README.md). `python scripts/caiwc.p
 
 | Path | What it holds |
 |---|---|
-| `index.qmd` | The report (Quarto); `_changelog.qmd` is Annex E |
+| `index.qmd` | The report (Quarto); `_changelog.qmd` is Annex D |
 | `data/` | Every value the calculation uses, and the generated `results.csv` |
 | `scripts/caiwc.py` | Calculation and checks (standard library only) |
 | `VERSIONING.md` | Versioning, change records and release checklist |

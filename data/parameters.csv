@@ -24,4 +24,4 @@ emb_water_aware_l_eq_per_kwh_tpu,20.9,L world-eq/kWh,20.9 L,"Embodied water, sca
 aware_cf_us_nonag,11.3,L world-eq/L,11.3,"AWARE 2.0, United States, non-agricultural, annual",aware-factors;adopted-factors;calculation-steps;worked-example,seitfudem2025aware,Default for on-site and generation water
 aware_cf_us_ef31,9.09,L world-eq/L,9.09,"Original AWARE (EF 3.1), United States, non-agricultural",ef31-reconciliation,boulay2018aware,
 aware_cf_ai_weighted,9.6,L world-eq/L,9.6,"AWARE 2.0 state factors weighted by US frontier AI data center capacity",aware-factors;sensitivity-scenarios,seitfudem2025aware;epoch2026datacenters,Author calculation over 66 sites (about 11 GW)
-consumption_share_onsite,0.75,fraction,0.75,On-site consumption as a share of withdrawal,withdrawal,google2026environmental;equinix2025data,Converts provider-reported withdrawal; never applied to generation water
+consumption_share_onsite,0.75,fraction,75%,On-site consumption as a share of withdrawal,withdrawal,google2026environmental;equinix2025data,Converts provider-reported withdrawal; never applied to generation water

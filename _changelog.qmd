@@ -1,31 +1,31 @@
 <!--
-Annex E is the authoritative change record for this report (see VERSIONING.md).
+Annex D is the authoritative change record for this report (see VERSIONING.md).
 Change IDs: CMMYY-NN. Types: Method, Data, Clarification, Editorial.
 Method and Data changes also get a ::: {.change} block where they occur in the text.
 Effect on results: % change in water consumption and in scarcity-weighted water on
-the reference inventory (E.3), for each change on its own, plus the combined effect.
+the reference inventory (D.3), for each change on its own, plus the combined effect.
 -->
 
-## E.1 Compatibility With CLEER and CAIEC Releases {#e.1-compatibility}
+## D.1 Compatibility with CLEER and CAIEC releases {#d.1-compatibility}
 
-Each version of this calculation is designed for a specific release of CLEER per-token accelerator energy factors and uses the energies of a specific CAIEC version.
+Each calculation version uses a specific CLEER release for accelerator energy per token and a specific CAIEC release for the other energy quantities.
 
 | Calculation version | Published | CLEER factor release | CAIEC version | Status |
 |---|---|---|---|---|
 | CAIWC-1226 | Draft | 1226 | CAIEC-1226 | Draft |
 : Compatibility with CLEER and CAIEC releases. {#tbl-compatibility tbl-colwidths="[22,18,20,20,20]"}
 
-## E.2 Changes {#e.2-changes}
+## D.2 Changes {#d.2-changes}
 
 CAIWC-1226 is the first version.
 
-## E.3 Reference Inventory {#e.3-reference-inventory}
+## D.3 Reference inventory {#d.3-reference-inventory}
 
-The effect of each change is measured on a fixed reference inventory, the same as CAIEC's: 100 MWh of serving accelerator energy on GPU-served hardware and 100 MWh on TPU-served hardware, with the sector development ratio and the default water factors of the version being assessed. Because it starts from accelerator energy, it measures changes from that point onward.
+We assess each change against CAIEC's fixed reference inventory. It includes 100 MWh of serving accelerator energy on GPU-served hardware and 100 MWh on TPU-served hardware. We apply the sector development ratio and the default water factors for the version under review. Holding accelerator energy fixed isolates changes in the calculations that follow it.
 
-| Version | Water consumption (m³) | Scarcity-weighted water (m³ world-eq) | On-site (m³) | Generation (m³) | Embodied (m³) |
+| Version | Consumption (m³) | Scarcity-weighted (m³ world-eq) | On-site (m³) | Generation (m³) | Embodied (m³) |
 |---|---:|---:|---:|---:|---:|
 | CAIWC-1226 | 1,985 | 30,103 | 427 | 1,457 | 101 |
 : Reference inventory results by version. {#tbl-reference-inventory tbl-colwidths="[20,18,22,12,14,14]"}
 
-The inputs and calculation are in the report repository (`data/` and `scripts/caiwc.py`), which recalculates the reference inventory and the effect of each change.
+The report repository contains the inputs in `data/` and the calculation in `scripts/caiwc.py`. The script recalculates the reference inventory and the effect of each change.
