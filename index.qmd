@@ -179,7 +179,7 @@ format:
 
 # 1. Introduction {#introduction}
 
-Published estimates of water use for a single chat query range from about 0.25 mL to 10–50 mL [@google2025environmental; @li2025thirsty]. Much of that spread reflects which water sources each estimate includes, where the water is consumed and how it is measured.
+Published estimates of water use for a single chat query range from 0.002 mL to 10–50 mL [@openai2026inference; @li2025thirsty]. Much of that spread reflects which water sources each estimate includes, where the water is consumed and how it is measured.
 
 In this report, Sustainable AI Group (SAIG) estimates freshwater consumption from a company's use of closed AI models. This calculation uses energy estimates from the [Closed AI Emissions Calculation (CAIEC)](https://doi.org/10.5281/zenodo.24836888) and applies separate water factors for data center cooling, electricity generation and hardware manufacturing [@saig2026caiec]. Each factor has a stated basis, and sensitivity scenarios show how alternative assumptions affect the inventory.
 
@@ -268,6 +268,8 @@ The component names follow ITU-T L.1801 [@itu2026l1801]. The Scope 1, 2 and 3 la
 
 The inference footprint covers water attributable to serving the customer's requests. The inventory footprint adds the customer's allocated share of model development, following CAIEC [@saig2026caiec; @gamazaychikov2026beyond]. Each figure in this report states which footprint it represents.
 
+OpenAI reports the pretraining energy of a recent flagship model, divided across the queries the model has served so far, as 2.43 Wh per query in October 2026, about 7 times its median query energy. It recommends against adding this to inference figures because the model is still serving and the per-query share keeps falling [@openai2026inference]. For an annual inventory, the development share is allocated over the reporting period, as CAIEC does, so it is included here.
+
 # 3. On-site water {#on-site-water}
 
 ## 3.1 Basis {#wue-basis}
@@ -297,9 +299,10 @@ For cooling towers, LBNL counts all make-up water: the water added to replace wh
 | Google fleet freshwater, 2023 and 2024 | 1.15 | Consumption [@google2025environmental] |
 | AWS fleet, 2025 | 0.12 | Withdrawal [@amazon2026cooling] |
 | Equinix colocation fleet, 2025 | About 0.75 | Consumption, calculated from reported withdrawal [@equinix2025data] |
+| Cloud sites serving ChatGPT and Codex, July 2026 | About 0.39 | Consumption, partly unverified (author calculation from mean on-site water and IT energy) [@openai2026inference] |
 : On-site water evidence. LBNL aggregates are from figure 4.5 of LBNL's 2024 report. {#tbl-wue-evidence tbl-colwidths="[50,16,34]"}
 
-The default lies within the range of operator data. LBNL's AI-specialized facilities pair the lowest PUE (1.14) with one of the highest WUEs, the trade-off described in §3.2. Han et al. use the 12-operator average of 0.57 L/kWh for US data centers without their own disclosures; across 1,451 sites, their estimate comes to 0.45 L per kWh of facility electricity in 2024 [@han2026zipcode].
+The default lies within the range of operator data. LBNL's AI-specialized facilities pair the lowest PUE (1.14) with one of the highest WUEs, the trade-off described in §3.2. Han et al. use the 12-operator average of 0.57 L/kWh for US data centers without their own disclosures; across 1,451 sites, their estimate comes to 0.45 L per kWh of facility electricity in 2024 [@han2026zipcode]. OpenAI's cloud sites averaged about 0.39 L/kWh in July 2026, but 76% of that data uses regional averages, and some figures may be withdrawal [@openai2026inference].
 
 ## 3.4 Provider data {#provider-data}
 
@@ -351,9 +354,11 @@ The difference is hydropower. LBNL's source assigns all open-water evaporation f
 
 We use Electricity Maps for the central estimate because it uses 2025 data and counts the evaporation the reservoir adds. LBNL provides the upper sensitivity, and excluding hydropower gives the lower. Siddik et al. use a similar range to present their own estimate [@siddik2024spatially].
 
+OpenAI uses the same method, with hourly factors for each balancing authority, and reports two hydropower cases: all reservoir evaporation, and none. Removing hydropower lowers its mean generation water per query from 11 mL to 5.7 mL [@openai2026inference]. It does not report the net method, which falls between the two.
+
 ## 4.5 Behind-the-meter generation {#behind-the-meter}
 
-Some AI campuses are now powered by on-site gas generation. Most behind-the-meter technologies, including reciprocating engines and simple-cycle turbines, consume little water, and on-site turbines are often dry-cooled. For carbon, CAIEC treats on-site gas as the conservative case [@saig2026caiec]. For water, the grid factor is the conservative case. Until providers disclose the share of serving load supplied on site, each metric takes its own conservative bound.
+Some AI campuses are now powered by on-site gas generation. Most behind-the-meter technologies, including reciprocating engines and simple-cycle turbines, consume little water, and on-site turbines are often dry-cooled. For carbon, CAIEC treats on-site gas as the conservative case [@saig2026caiec]. For water, the grid factor is the conservative case. OpenAI excludes on-site generation from its 2026 estimate, citing Google's fleet-wide share of 0.25% rather than data for its own sites [@openai2026inference]. Until providers disclose the share of serving load supplied on site, each metric takes its own conservative bound.
 
 # 5. Embodied water {#embodied-water}
 
@@ -481,7 +486,7 @@ Hydropower accounting has the largest effect among the scenarios tested. The upp
 
 # 10. Comparison with published estimates {#comparison-with-published-estimates}
 
-Published estimates of water per request span more than 2 orders of magnitude. Much of the variation comes from differences in the components included, the electricity water factor and the energy assumed per request. The comparisons below identify each estimate's boundary and, where possible, put the methods on a common energy basis.
+Published estimates of water per request span 4 orders of magnitude. Much of the variation comes from differences in the components included, the electricity water factor and the energy assumed per request. The comparisons below identify each estimate's boundary and, where possible, put the methods on a common energy basis.
 
 ## 10.1 Per-request figures {#per-request-figures}
 
@@ -489,7 +494,8 @@ A question mark indicates that the source does not identify whether it includes 
 
 | Source | Reported figure | On-site | Generation | Embodied | Scarcity | Basis |
 | :---- | :---- | :---: | :---: | :---: | :---- | :---- |
-| OpenAI (Altman) | 0.32 mL per average ChatGPT query | ? | ? | ? | No | Boundary undisclosed. 0.34 Wh per query |
+| OpenAI (Altman, 2025) | 0.32 mL per average ChatGPT query | ? | ? | ? | No | Boundary undisclosed. 0.34 Wh per query |
+| OpenAI (2026) | Median 0.002 mL on site and 0.91 mL at power plants; mean 0.97 mL and 11 mL | Yes | Yes, US only | No | No | Measured site energy, July 2026. 0.33 Wh median, 2.9 Wh mean. All reservoir evaporation |
 | Google, Gemini Apps | 0.26 mL per median text prompt | Yes | No | No | No | Fleet WUE of 1.15 L/kWh applied to IT energy. 0.24 Wh per prompt |
 | Mistral, Le Chat | 45 mL per 400-token response | Yes | Yes | Yes | No | Life-cycle assessment using Water Consumption Potential |
 | Li et al. | 10–50 mL per response | Yes | Yes | No | No | GPT-3, WRI US generation factor |
@@ -501,7 +507,15 @@ A question mark indicates that the source does not identify whether it includes 
 
 ### OpenAI {#comparison-openai}
 
-Sam Altman's 2025 blog post states that an average ChatGPT query uses about 0.34 Wh and 0.000085 gallons of water, about 0.32 mL [@altman2025gentle]. The post does not say what the figure includes, and OpenAI publishes no water data [@politifact2026almonds]. In September 2026, Altman compared 38,000 queries to the water for one California almond; PolitiFact rated the comparison Mostly False, because the almond figure includes rainfall and the query figure cannot be checked [@politifact2026almonds]. Divided by the stated energy, the figure is 0.94 L per kWh, close to an on-site WUE alone. At this calculation's default factors, 0.34 Wh of facility energy corresponds to 0.58 mL, of which 0.13 mL is on site.
+Sam Altman's 2025 blog post stated that an average ChatGPT query uses about 0.34 Wh and 0.000085 gallons of water, about 0.32 mL, without saying what the figure includes [@altman2025gentle]. In September 2026, Altman compared 38,000 queries to the water for one California almond; PolitiFact rated the comparison Mostly False, because the almond figure includes rainfall and the query figure could not be checked [@politifact2026almonds].
+
+OpenAI's 2026 paper replaces that figure with measurements [@openai2026inference]. It samples 0.1% of ChatGPT and Codex queries from July 2026 and allocates the monthly IT energy of each serving site to the queries it served, using hourly GPU energy for each group of serving accelerators and the query's uncached input and output tokens. Site data from Google Cloud, Azure and CoreWeave covers more than 27% of OpenAI's inference capacity. On-site water uses each provider's WUE, site-specific for 24% of the data and regional averages for the rest. Generation water uses LBNL's method with hourly factors, for US sites only.
+
+The median query uses 0.33 Wh, 0.002 mL of water on site and 0.91 mL at power plants. The mean query uses 2.9 Wh, 0.97 mL on site and 11 mL at power plants. Most of the gap between median and mean comes from a minority of long, token-heavy queries, and OpenAI suggests the median query may have been served by a site that evaporates no water. For totals, the mean is the relevant figure: about 12 mL per query, more than 90% of it at power plants. With hydropower excluded, the mean generation water falls to 5.7 mL.
+
+The paper excludes on-site generation, hardware manufacturing, API traffic, post-training and fine-tuning, and it does not report results by model, by month or by scarcity. Its methodology was reviewed externally; the underlying data was not.
+
+At this calculation's default factors, the mean query's 2.9 Wh corresponds to about 5.0 mL, excluding manufacturing: 1.35 mL on site and 3.7 mL at power plants. Our on-site estimate is higher because the default WUE (0.54 L/kWh) exceeds the 0.39 L/kWh OpenAI's sites averaged. Our generation estimate is lower than both of OpenAI's cases; the gap with all reservoir evaporation reflects hydropower accounting (§4.4), and the gap without it cannot be resolved from the paper, because its energy averages include non-US queries and its generation water does not (author calculation).
 
 ### Google {#comparison-google}
 
@@ -525,17 +539,18 @@ Expressing each method in litres per kWh of facility energy holds energy use con
 
 | Method | On-site | Generation | Embodied | Total (L/facility kWh) |
 | :---- | ----: | ----: | ----: | ----: |
-| OpenAI, implied |  |  |  | 0.94 (boundary undisclosed) |
+| OpenAI (2025), implied |  |  |  | 0.94 (boundary undisclosed) |
 | Google, Gemini Apps | About 1.08 | 0 | 0 | 1.08 |
 | Han et al., 1,451 US data centers, 2024 | 0.45 | 0.67 | 0 | 1.12 |
 | This calculation | 0.37 | 1.27 | 0.06 | 1.71 |
 | Sharma et al., base case | 0.17 | 1.80 | 0 | 1.97 |
+| OpenAI (2026), mean query, approximate | 0.33 | 3.8 | 0 | 4.1 |
 | Jegham et al., Azure multipliers | 0.27 | 4.35 | 0 | 4.62 |
 | LBNL national figures | 0.38 | 4.52 | 0 | 4.90 |
 | Sharma et al., including reservoir evaporation | 0.17 | 7.60 | 0 | 7.77 |
-: Water per kWh of facility energy by method. This calculation's on-site and embodied values are converted with CAIEC's GPU-served uplifts; Han et al.'s values are their 2024 totals divided by facility electricity (author calculation). {#tbl-per-facility-kwh tbl-colwidths="[40,14,15,13,18]"}
+: Water per kWh of facility energy by method. This calculation's on-site and embodied values are converted with CAIEC's GPU-served uplifts; Han et al.'s values are their 2024 totals divided by facility electricity, and OpenAI's 2026 values are its mean water divided by its mean energy (author calculation). {#tbl-per-facility-kwh tbl-colwidths="[40,14,15,13,18]"}
 
-At a common energy use, the highest estimate is about 8 times the lowest. The generation factor explains nearly all of the spread, chiefly through the treatment of hydropower (§4.3). Han et al.'s generation value is lower than ours mainly because of its narrower plant coverage and the exclusion of reservoir evaporation. Estimates limited to on-site water omit about 78% of this calculation's total. Google explicitly reports on-site water. OpenAI's implied figure is comparable in magnitude, but its boundary is undisclosed.
+At a common energy use, the highest estimate is about 8 times the lowest. The generation factor explains nearly all of the spread, chiefly through the treatment of hydropower (§4.3). Han et al.'s generation value is lower than ours mainly because of its narrower plant coverage and the exclusion of reservoir evaporation. Estimates limited to on-site water omit about 78% of this calculation's total. Google explicitly reports on-site water. OpenAI's 2025 implied figure is comparable in magnitude, but its boundary was undisclosed. OpenAI's 2026 figures are approximate on this basis, because the energy averages include non-US queries and the generation water does not.
 
 ## 10.3 Provider disclosures {#provider-disclosures}
 
@@ -546,22 +561,22 @@ At a common energy use, the highest estimate is about 8 times the lowest. The ge
 | Meta | Annual data center WUE | 0.14 L/kWh (2025) | Consumption per IT kWh in 2026 report. Withdrawal in 2025 data index | 3.98 L/kWh, location-based (author calculation) | Owned data centers |
 | AWS | Global WUE | 0.12 L/kWh (2025) | Withdrawal per IT kWh | Unreported | AWS data centers. Regional figures for 17 regions |
 | Equinix | WUE | 0.91 L/kWh (2025) | Withdrawal per IT kWh | Unreported | Colocation fleet |
-| OpenAI | Per query | 0.32 mL | Undisclosed | Undisclosed | Average ChatGPT query |
+| OpenAI | Per query, measured | Median 0.002 mL, mean 0.97 mL on site (2026). 0.32 mL (2025) | Consumption; some data may be withdrawal | Included for US sites, with and without hydropower | ChatGPT and Codex, July 2026, over 27% of inference capacity |
 | Mistral | Per response and life cycle | 45 mL and 281,000 m³ | Life-cycle Water Consumption Potential | Included | Mistral Large 2, Le Chat |
 : Provider water disclosures. {#tbl-provider-disclosures tbl-colwidths="[10,17,15,22,18,18]"}
 
-The disclosures differ in measurement basis and facility coverage [@google2025environmental; @microsoft2026report; @meta2026report; @meta2025data; @amazon2026cooling; @equinix2025data; @mistral2025lca; @altman2025gentle].
+The disclosures differ in measurement basis and facility coverage [@google2025environmental; @microsoft2026report; @meta2026report; @meta2025data; @amazon2026cooling; @equinix2025data; @mistral2025lca; @altman2025gentle; @openai2026inference].
 
 * AWS and Equinix report withdrawal. Google and Meta report consumption, although Meta's 2025 data index defined WUE as withdrawal. Its 2026 report uses consumption and gives the same historical values. Compare WUEs on a common basis (§7).
 * Operator fleet WUEs cover owned sites. Frontier models increasingly run on third-party capacity for which water data is unavailable. A fleet WUE can therefore be applied to a model only after checking where it is served (§3.4).
-* Of the providers listed, only Meta reports water associated with purchased electricity. It also reports a market-based figure that credits contracted renewables. We use location-based figures (§2.1).
-* Google publishes energy and water per prompt and explains the calculation. OpenAI publishes both figures without the method. We found no per-request water estimate for AI serving from Anthropic or Microsoft.
+* Of the providers listed, only Meta and OpenAI report water associated with purchased electricity: Meta for its fleet, OpenAI per query. Meta also reports a market-based figure that credits contracted renewables. We use location-based figures (§2.1).
+* Google and OpenAI publish energy and water per request and explain the calculation. Neither reports figures by model. We found no per-request water estimate for AI serving from Anthropic or Microsoft.
 
 # 11. Interpretation and limitations {#interpretation-and-limitations}
 
 ### Annual averages {#annual-averages}
 
-All factors are annual. Evaporative cooling is concentrated in hot hours, and AI load may coincide with them. Across 1,451 US data centers in 2024, water consumption peaked in August at 1.26 times the monthly average, and on-site water at 1.41 times; at individual source watersheds, July and August averaged about 35% above the average month [@han2026zipcode]. For an inventory, annual factors are appropriate. For local impact on water systems, they understate peaks [@han2026smallbottle]. Because the summer peak coincides with the months when local scarcity factors are highest, an annual scarcity factor is also likely to understate the scarcity-weighted result [@han2026zipcode].
+All factors are annual. Evaporative cooling is concentrated in hot hours, and AI load may coincide with them. Across 1,451 US data centers in 2024, water consumption peaked in August at 1.26 times the monthly average, and on-site water at 1.41 times; at individual source watersheds, July and August averaged about 35% above the average month [@han2026zipcode]. OpenAI's 2026 estimate covers a single month, July, near the seasonal peak [@openai2026inference]. For an inventory, annual factors are appropriate. For local impact on water systems, they understate peaks [@han2026smallbottle]. Because the summer peak coincides with the months when local scarcity factors are highest, an annual scarcity factor is also likely to understate the scarcity-weighted result [@han2026zipcode].
 
 ### Unknown serving location {#unknown-serving-location}
 
