@@ -203,7 +203,7 @@ We use the following standards and datasets because each covers a different part
 * ITU-T L.1801 names the same three components (hardware production, direct cooling water and indirect energy-generation water) and provides the life-cycle framing for AI systems [@itu2026l1801].
 * The Green Software Foundation's SWI working group is developing a specification for software water intensity. This calculation uses the same three components and per-kWh structure; SAIG is a member of the working group, and the specification is not yet final.
 * Electricity Maps provides 2025 US electricity water intensity, traced through grid imports, with a documented hydropower method [@electricitymaps2026brief; @electricitymaps2026water].
-* Lawrence Berkeley National Laboratory (LBNL) provides the US data center water and energy totals behind the on-site default [@lbnl2024datacenter].
+* Lawrence Berkeley National Laboratory (LBNL) provides the US data center water and energy estimates behind the on-site default [@lbnl2024datacenter; @lbnl2025update].
 * ADEME's GPU life-cycle assessment and TSMC's water disclosures provide the manufacturing evidence [@ademe2026gpu; @tsmc2025sasb].
 
 We use the common value when sources agree; when estimates differ, we explain why and report the range.
@@ -230,7 +230,7 @@ These are the central values. Section 9 shows the effect of using alternative fa
 
 | Factor | GPU-served | TPU-served | Applies to | § |
 | :---- | ----: | ----: | :---- | :---- |
-| On-site WUE | 0.54 L/kWh | 0.54 L/kWh | IT energy | 3 |
+| On-site WUE | 0.57 L/kWh | 0.57 L/kWh | IT energy | 3 |
 | Generation EWIF | 1.27 L/kWh | 1.27 L/kWh | Facility energy | 4 |
 | Embodied water volume | 0.15 L/kWh | 0.24 L/kWh | Accelerator energy | 5 |
 | Scarcity-weighted embodied water | 13.0 L world-eq/kWh | 20.9 L world-eq/kWh | Accelerator energy | 5 |
@@ -280,11 +280,13 @@ Because WUE is a ratio to IT energy, it has to be multiplied by IT energy. Facil
 
 ## 3.2 Default {#default-wue}
 
-We use a default WUE of 0.54 L/kWh of IT energy. LBNL estimates that US data centers used 66 billion litres of water directly in 2023 and consumed 176 TWh of electricity; IT equipment accounted for about 123 TWh, after deducting the 30% used elsewhere in the facility. Dividing 66 billion litres by 123 TWh gives the default [@lbnl2024datacenter].
+We use a default WUE of 0.57 L/kWh of IT energy, the US average for 2024. LBNL's water model puts the on-site water of US data centers at 0.375 L/kWh of total electricity in 2023: 66 billion litres against 176 TWh. Its scenarios for 2024 range from about 0.38 to 0.39 L/kWh, rising as hyperscale and colocation sites and liquid-cooled AI systems take a larger share [@lbnl2024datacenter]. LBNL's 2025 update brings the energy figures to 2024, with a national PUE of 1.45, but does not update water [@lbnl2025update].
 
-LBNL defines WUE per IT kWh, but the national average it plots, just over 0.36 L/kWh through 2023, divides the same water by total electricity. Used against IT energy, that figure would understate on-site water by about a third.
+LBNL plots its national average per kWh of total electricity, while WUE is defined per kWh of IT energy, so we multiply LBNL's figure by the PUE. Taking the upper end of the 2024 range, 0.39 L/kWh × 1.45 gives the default. The same calculation for 2023, at LBNL's PUE of 1.43, gives 0.54 L/kWh. Applied to IT energy without the conversion, LBNL's plotted figure would understate on-site water by about a third.
 
-The default is paired with CAIEC's PUE of 1.45, which also comes from LBNL, so the two describe the same fleet. The pairing matters because cooling design trades electricity for water. Evaporating water removes a great deal of heat for little electricity, so evaporative cooling allows a low PUE but consumes water. Air-cooled chillers and dry coolers reject heat without evaporation but need more electricity for compressors and fans, which raises the PUE. A low PUE therefore often comes with a higher WUE [@lei2022climate]. AI hardware cooled through sealed liquid loops uses little water at the rack, but the heat still has to leave the building, either by evaporation or through dry coolers that use more electricity [@amazon2026cooling].
+We use 2024 because CAIEC's PUE describes 2024, and the operator-based estimates for that year agree with the result (§3.3). LBNL's water figures for 2024 come from its scenario range, because the 2025 update did not revise water. The on-site default is one year older than the generation factor (§4.1), which uses 2025 grid data.
+
+The default is paired with CAIEC's PUE of 1.45, the same national figure for the same year, so the two describe the same fleet. The pairing matters because cooling design trades electricity for water. Evaporating water removes a great deal of heat for little electricity, so evaporative cooling allows a low PUE but consumes water. Air-cooled chillers and dry coolers reject heat without evaporation but need more electricity for compressors and fans, which raises the PUE. A low PUE therefore often comes with a higher WUE [@lei2022climate]. AI hardware cooled through sealed liquid loops uses little water at the rack, but the heat still has to leave the building, either by evaporation or through dry coolers that use more electricity [@amazon2026cooling].
 
 For cooling towers, LBNL counts all make-up water: the water added to replace what the tower loses. A tower loses water in three ways: evaporation, which carries the heat away; drift, small droplets carried out with the exhaust air; and blowdown, water drained on purpose to stop dissolved minerals from building up. Because blowdown returns to the water system, using the unadjusted WUE can overstate consumption by up to about 25%.
 
@@ -292,23 +294,32 @@ For cooling towers, LBNL counts all make-up water: the water added to replace wh
 
 | Source | WUE (L/kWh IT) | Basis |
 | :---- | ----: | :---- |
+| LBNL national average, 2023 | 0.54 | Consumption |
 | LBNL hyperscale aggregate, 2023 | 0.32 | Consumption |
 | LBNL AI-specialized aggregate, 2023 | 0.61 | Consumption |
 | LBNL midsize and colocation aggregate, 2023 | 0.67 | Consumption |
 | Average of 12 US operators, 2024 | 0.57 | Consumption [@han2026zipcode] |
+| 1,451 US data centers, 2024 | 0.58–0.65 | Consumption, from 0.45 L per facility kWh at a PUE of 1.3–1.45 (author calculation) [@han2026zipcode] |
 | Google fleet freshwater, 2023 and 2024 | 1.15 | Consumption [@google2025environmental] |
+| Microsoft owned fleet, 2025 | 0.27 | Not stated [@microsoft2026report] |
+| Meta owned fleet, 2025 | 0.14 | Consumption [@meta2026report] |
 | AWS fleet, 2025 | 0.12 | Withdrawal [@amazon2026cooling] |
 | Equinix colocation fleet, 2025 | About 0.75 | Consumption, calculated from reported withdrawal [@equinix2025data] |
+| Crusoe Abilene campus, design | Near 0 | Closed-loop, non-evaporative design value [@crusoe2026impact] |
 | Cloud sites serving ChatGPT and Codex, July 2026 | About 0.39 | Consumption, partly unverified (author calculation from mean on-site water and IT energy) [@openai2026inference] |
-: On-site water evidence. LBNL aggregates are from figure 4.5 of LBNL's 2024 report. {#tbl-wue-evidence tbl-colwidths="[50,16,34]"}
+: On-site water evidence. LBNL aggregates are from figure 4.5 of LBNL's 2024 report. Operator fleet values cover owned sites only. {#tbl-wue-evidence tbl-colwidths="[44,16,40]"}
 
-The default lies within the range of operator data. LBNL's AI-specialized facilities pair the lowest PUE (1.14) with one of the highest WUEs, the trade-off described in §3.2. Han et al. use the 12-operator average of 0.57 L/kWh for US data centers without their own disclosures; across 1,451 sites, their estimate comes to 0.45 L per kWh of facility electricity in 2024 [@han2026zipcode]. OpenAI's cloud sites averaged about 0.39 L/kWh in July 2026, but 76% of that data uses regional averages, and some figures may be withdrawal [@openai2026inference].
+The default matches the 2024 evidence. The average of 12 US operators, which Han et al. apply to US data centers without their own disclosures, is also 0.57 L/kWh. Across 1,451 sites, their estimate comes to 0.45 L per kWh of facility electricity in 2024, or 0.58–0.65 L per IT kWh at PUEs of 1.3–1.45 [@han2026zipcode].
+
+Hyperscalers' owned fleets use less: 0.12–0.27 L/kWh for AWS, Meta and Microsoft in 2025, although Google's fleet uses about twice the default. OpenAI's cloud sites averaged about 0.39 L/kWh in July 2026, but 76% of that data uses regional averages, and some figures may be withdrawal [@openai2026inference]. Fleet figures leave out contracted third-party capacity (§3.4), which is also why CAIEC does not use fleet PUEs by default. Some new AI campuses are designed for closed-loop cooling with almost no on-site water, as at Crusoe's Abilene site [@crusoe2026impact]; the dry-cooling scenario in §9.2 covers that case.
+
+LBNL's AI-specialized facilities pair the lowest PUE (1.14) with one of the highest WUEs, the trade-off described in §3.2. Once generation water is included at the default factor, the AI-specialized pairing uses less water per kWh of IT energy than the national pairing: 2.06 L against 2.41 L (author calculation). The national pairing is therefore the higher of the two for total water.
 
 ## 3.4 Provider data {#provider-data}
 
 The fleet-wide WUEs reported by hyperscalers cover owned sites, but frontier models are increasingly served from contracted third-party capacity whose water use is not reported. A provider WUE is applied to the energy basis its source uses, and withdrawal-based WUEs (including those reported under the EU Delegated Regulation) are converted to consumption (§7) [@eu2024delegated].
 
-Use a provider's WUE only when it covers the facilities serving the model. When those facilities are unknown, which is the usual case for closed models, use the default of 0.54 L/kWh.
+Use a provider's WUE only when it covers the facilities serving the model. When those facilities are unknown, which is the usual case for closed models, use the default of 0.57 L/kWh.
 
 # 4. Electricity generation water {#generation-water}
 
@@ -427,7 +438,7 @@ With the LBNL default, reported on-site withdrawal equals the on-site water esti
 ## 8.1 Calculation steps {#calculation-steps}
 
 1. Energies from CAIEC: serving accelerator energy $E_{\mathrm{acc}}$, development accelerator energy $E_{\mathrm{dev}}=dE_{\mathrm{acc}}$, IT energy $E_{\mathrm{IT}}=E_{\mathrm{acc}}hi+E_{\mathrm{dev}}h$ and facility energy $E_{\mathrm{fac}}=E_{\mathrm{IT}}p$ [@saig2026caiec].
-2. On-site water: $W_1=E_{\mathrm{IT}}\times\mathrm{WUE}$, with WUE = 0.54 L/kWh by default.
+2. On-site water: $W_1=E_{\mathrm{IT}}\times\mathrm{WUE}$, with WUE = 0.57 L/kWh by default.
 3. Generation water: $W_2=E_{\mathrm{fac}}\times\mathrm{EWIF}$, with EWIF = 1.27 L/kWh by default.
 4. Embodied water: $W_3=(E_{\mathrm{acc}}+E_{\mathrm{dev}})\times w_{\mathrm{emb}}$, with $w_{\mathrm{emb}}$ = 0.15 L/kWh GPU-served and 0.24 L/kWh TPU-served.
 5. Reported water consumption: $W=W_1+W_2+W_3$.
@@ -437,24 +448,24 @@ Uncertainty follows CAIEC: the relative standard deviation of energy is applied 
 
 ## 8.2 Worked example {#worked-example}
 
-Assume serving accelerator energy of 80.3 MWh on GPU-served hardware, as in CAIEC's worked example, with d = 1.6 and the default factors: WUE 0.54 L/kWh, EWIF 1.27 L/kWh, embodied 0.15 L/kWh and 13.0 L world-eq/kWh, and a scarcity factor of 11.3.
+Assume serving accelerator energy of 80.3 MWh on GPU-served hardware, as in CAIEC's worked example, with d = 1.6 and the default factors: WUE 0.57 L/kWh, EWIF 1.27 L/kWh, embodied 0.15 L/kWh and 13.0 L world-eq/kWh, and a scarcity factor of 11.3.
 
 The inference column covers serving energy only.
 
 | Term | Inventory calculation | Inventory | Inference |
 | :---- | :---- | ----: | ----: |
-| On-site water (m³) | 325.2 MWh IT × 0.54 L/kWh | 175.6 | 71.5 |
+| On-site water (m³) | 325.2 MWh IT × 0.57 L/kWh | 185.4 | 75.5 |
 | Generation water (m³) | 471.6 MWh facility × 1.27 L/kWh | 598.9 | 244.0 |
 | Embodied water (m³) | 208.8 MWh accelerator × 0.15 L/kWh | 31.3 | 12.0 |
-| Water consumption (m³) | Sum of the 3 components | 805.8 | 327.6 |
-| Scarcity-weighted water (m³ world-eq) | (175.6 + 598.9) × 11.3 + 208.8 MWh × 13.0 L world-eq/kWh | 11,466 | 4,609 |
+| Water consumption (m³) | Sum of the 3 components | 815.6 | 331.6 |
+| Scarcity-weighted water (m³ world-eq) | (185.4 + 598.9) × 11.3 + 208.8 MWh × 13.0 L world-eq/kWh | 11,576 | 4,654 |
 : Worked example. {#tbl-worked-example tbl-colwidths="[24,44,16,16]"}
 
-Electricity generation accounts for 74% of the 805.8 m³ inventory footprint, on-site cooling for 22% and hardware manufacturing for 4%. Manufacturing accounts for 24% of the scarcity-weighted result, reflecting water stress in the regions where chip factories and their suppliers operate. Model development contributes 478.2 m³ to the inventory.
+Electricity generation accounts for 73% of the 815.6 m³ inventory footprint, on-site cooling for 23% and hardware manufacturing for 4%. Manufacturing accounts for 23% of the scarcity-weighted result, reflecting water stress in the regions where chip factories and their suppliers operate. Model development contributes 484.0 m³ to the inventory.
 
 ## 8.3 Per-session illustration {#per-session-illustration}
 
-The CLEER Dashboard reports facility energy of 1.623 Wh for a typical GPT-4o chat session (inference only). At the default factors, this session consumes 0.60 mL on site, 2.06 mL at power plants and 0.10 mL in manufacturing, a total of 2.77 mL. Its scarcity-weighted water is 38.9 mL world-equivalent.
+The CLEER Dashboard reports facility energy of 1.623 Wh for a typical GPT-4o chat session (inference only). At the default factors, this session consumes 0.64 mL on site, 2.06 mL at power plants and 0.10 mL in manufacturing, a total of 2.80 mL. Its scarcity-weighted water is 39.3 mL world-equivalent.
 
 For comparison, Google reports 0.26 mL for the median Gemini Apps text prompt [@google2025environmental]. That figure is on-site water only, applied to IT energy at Google's fleet WUE of 1.15 L/kWh, and excludes generation and embodied water.
 
@@ -471,14 +482,14 @@ Each scenario changes one factor in the reference inventory defined in Annex D.3
 | Scenario | Change | Water consumption | Scarcity-weighted water |
 | :---- | :---- | ----: | ----: |
 | Generation excluding hydro | EWIF 1.27 → 0.96 L/kWh | −18% | −13% |
-| Generation using LBNL method | EWIF 1.27 → 4.52 L/kWh | +188% |  |
-| Hyperscale WUE | 0.54 → 0.32 L/kWh | −9% |  |
-| AI-specialized WUE | 0.54 → 0.61 L/kWh | +3% |  |
-| Google fleet WUE | 0.54 → 1.15 L/kWh | +24% |  |
-| Dry or closed-loop heat rejection | WUE 0.54 → 0 | −22% |  |
+| Generation using LBNL method | EWIF 1.27 → 4.52 L/kWh | +186% |  |
+| Hyperscale WUE | 0.57 → 0.32 L/kWh | −10% |  |
+| AI-specialized WUE | 0.57 → 0.61 L/kWh | +2% |  |
+| Google fleet WUE | 0.57 → 1.15 L/kWh | +23% |  |
+| Dry or closed-loop heat rejection | WUE 0.57 → 0 | −22% |  |
 | 6-year hardware life | 3 → 6 years | −3% |  |
 | Host server included, low estimate | Embodied water × 1.8 |  | +23% |
-| Host server included, high estimate | Embodied water × 3.62 |  | +77% |
+| Host server included, high estimate | Embodied water × 3.62 |  | +76% |
 | AI-capacity-weighted scarcity factor | 11.3 → 9.6 |  | −11% |
 : Sensitivity of the reference inventory to individual factors. {#tbl-sensitivity tbl-colwidths="[36,28,18,18]"}
 
@@ -502,7 +513,7 @@ A question mark indicates that the source does not identify whether it includes 
 | Jegham et al. | About 2 mL per short GPT-4o query (author calculation) | Yes | Yes | No | No | WUE 0.30 L/kWh. Source water 4.35 L/kWh |
 | Sharma et al. | 0.6–17 mL per GPT-4o prompt | Yes | Yes | No | Aqueduct | Generation 1.80 L/kWh. Base case excludes hydropower |
 | EcoLogits | 6.11 mL per email-length GPT-5.5 task | Yes | Yes | No | No | Energy from model size; provider WUE; country electricity factors |
-| This calculation | 2.77 mL per typical GPT-4o chat session | Yes | Yes | Yes | Yes, 38.9 mL world-eq | About 8,500 tokens per session (§8.3) |
+| This calculation | 2.80 mL per typical GPT-4o chat session | Yes | Yes | Yes | Yes, 39.3 mL world-eq | About 8,500 tokens per session (§8.3) |
 : Published per-request water figures and their boundaries. {#tbl-comparison tbl-colwidths="[14,22,8,10,9,11,26]"}
 
 ### OpenAI {#comparison-openai}
@@ -515,11 +526,11 @@ The median query uses 0.33 Wh, 0.002 mL of water on site and 0.91 mL at power pl
 
 The paper excludes on-site generation, hardware manufacturing, API traffic, post-training and fine-tuning, and it does not report results by model, by month or by scarcity. Its methodology was reviewed externally; the underlying data was not.
 
-At this calculation's default factors, the mean query's 2.9 Wh corresponds to about 5.0 mL, excluding manufacturing: 1.35 mL on site and 3.7 mL at power plants. Our on-site estimate is higher because the default WUE (0.54 L/kWh) exceeds the 0.39 L/kWh OpenAI's sites averaged. Our generation estimate is lower than both of OpenAI's cases; the gap with all reservoir evaporation reflects hydropower accounting (§4.4), and the gap without it cannot be resolved from the paper, because its energy averages include non-US queries and its generation water does not (author calculation).
+At this calculation's default factors, the mean query's 2.9 Wh corresponds to about 5.1 mL, excluding manufacturing: 1.43 mL on site and 3.7 mL at power plants. Our on-site estimate is higher because the default WUE (0.57 L/kWh) exceeds the 0.39 L/kWh OpenAI's sites averaged. Our generation estimate is lower than both of OpenAI's cases; the gap with all reservoir evaporation reflects hydropower accounting (§4.4), and the gap without it cannot be resolved from the paper, because its energy averages include non-US queries and its generation water does not (author calculation).
 
 ### Google {#comparison-google}
 
-Google's measurement of Gemini Apps reports 0.26 mL for the median text prompt [@google2025environmental]. It covers on-site water only: Google's fleet freshwater WUE of 1.15 L/kWh (Category 2) applied to the prompt's energy excluding data center overhead. Google's energy measurement covers the full serving stack. At this calculation's default factors, the same 0.24 Wh corresponds to 0.41 mL, of which 0.09 mL is on site. The on-site part is lower than Google's because Google's fleet WUE is about twice the LBNL default; the total is higher because generation water is included.
+Google's measurement of Gemini Apps reports 0.26 mL for the median text prompt [@google2025environmental]. It covers on-site water only: Google's fleet freshwater WUE of 1.15 L/kWh (Category 2) applied to the prompt's energy excluding data center overhead. Google's energy measurement covers the full serving stack. At this calculation's default factors, the same 0.24 Wh corresponds to 0.41 mL, of which 0.09 mL is on site. The on-site part is lower than Google's because Google's fleet WUE is about twice the default; the total is higher because generation water is included.
 
 ### Mistral {#comparison-mistral}
 
@@ -542,7 +553,7 @@ Expressing each method in litres per kWh of facility energy holds energy use con
 | OpenAI (2025), implied |  |  |  | 0.94 (boundary undisclosed) |
 | Google, Gemini Apps | About 1.08 | 0 | 0 | 1.08 |
 | Han et al., 1,451 US data centers, 2024 | 0.45 | 0.67 | 0 | 1.12 |
-| This calculation | 0.37 | 1.27 | 0.06 | 1.71 |
+| This calculation | 0.39 | 1.27 | 0.06 | 1.73 |
 | Sharma et al., base case | 0.17 | 1.80 | 0 | 1.97 |
 | OpenAI (2026), mean query, approximate | 0.33 | 3.8 | 0 | 4.1 |
 | Jegham et al., Azure multipliers | 0.27 | 4.35 | 0 | 4.62 |

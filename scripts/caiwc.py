@@ -108,13 +108,12 @@ def derived(P):
     emb_vol = per_wafer_m3 * P["h100_wafer_equivalents"] * 1000 / life
     emb_aware = P["ademe_h100_manufacturing_m3eq"] * 1000 / life
     ratio = P["embodied_gco2e_per_kwh_tpu"] / P["embodied_gco2e_per_kwh_gpu"]
-    it_twh = P["lbnl_dc_electricity_2023_twh"] * (1 - P["lbnl_infrastructure_share_2023"])
     return {
         "lifetime_accelerator_kwh_gpu": life,
         "tsmc_water_per_wafer_m3": per_wafer_m3,
         "h100_fab_water_l": per_wafer_m3 * P["h100_wafer_equivalents"] * 1000,
-        "lbnl_it_electricity_2023_twh": it_twh,
-        "wue_site_l_per_kwh_it": P["lbnl_direct_water_2023_billion_l"] / it_twh,
+        "wue_2023_l_per_kwh_it": P["lbnl_site_wue_total_2023"] * P["lbnl_pue_2023"],
+        "wue_site_l_per_kwh_it": P["lbnl_site_wue_total_2024"] * P["pue"],
         "emb_water_l_per_kwh_gpu": emb_vol,
         "emb_water_aware_l_eq_per_kwh_gpu": emb_aware,
         "caiec_embodied_ratio_tpu_gpu": ratio,
@@ -206,7 +205,7 @@ def results(d):
     rows = []
     der = derived(P)
     rows += [
-        ("lbnl_it_electricity_2023_twh", der["lbnl_it_electricity_2023_twh"], f"{der['lbnl_it_electricity_2023_twh']:.0f} TWh", "default-wue"),
+        ("wue_2023_l_per_kwh_it", der["wue_2023_l_per_kwh_it"], f"{der['wue_2023_l_per_kwh_it']:.2f} L/kWh", "default-wue"),
         ("tsmc_water_per_wafer_m3", der["tsmc_water_per_wafer_m3"], f"{der['tsmc_water_per_wafer_m3']:.1f} m³", "embodied-volume"),
         ("h100_fab_water_l", der["h100_fab_water_l"], f"{round(der['h100_fab_water_l'], -2):,.0f} L", "embodied-volume"),
         ("lifetime_accelerator_kwh_gpu", der["lifetime_accelerator_kwh_gpu"], f"{der['lifetime_accelerator_kwh_gpu']:,.0f} kWh", "amortization"),

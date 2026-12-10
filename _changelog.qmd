@@ -25,7 +25,7 @@ We assess each change against CAIEC's fixed reference inventory. It includes 100
 
 | Version | Consumption (m³) | Scarcity-weighted (m³ world-eq) | On-site (m³) | Generation (m³) | Embodied (m³) |
 |---|---:|---:|---:|---:|---:|
-| CAIWC-1226 | 1,985 | 30,103 | 427 | 1,457 | 101 |
+| CAIWC-1226 | 2,009 | 30,371 | 451 | 1,457 | 101 |
 : Reference inventory results by version. {#tbl-reference-inventory tbl-colwidths="[20,18,22,12,14,14]"}
 
 The report repository contains the inputs in `data/` and the calculation in `scripts/caiwc.py`. The script recalculates the reference inventory and the effect of each change.

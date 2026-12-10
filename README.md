@@ -8,7 +8,7 @@ Companion to the [CLEER Technical Report](https://reports.sustainableaigroup.com
 
 | Factor | GPU-served | TPU-served | Applied to |
 |---|---:|---:|---|
-| On-site water, WUE | 0.54 L/kWh | 0.54 L/kWh | IT energy |
+| On-site water, WUE | 0.57 L/kWh | 0.57 L/kWh | IT energy |
 | Generation water, EWIF | 1.27 L/kWh | 1.27 L/kWh | Facility energy |
 | Embodied water, volume | 0.15 L/kWh | 0.24 L/kWh | Accelerator energy |
 | Embodied water, scarcity-weighted | 13.0 L world-eq/kWh | 20.9 L world-eq/kWh | Accelerator energy |
@@ -16,9 +16,9 @@ Companion to the [CLEER Technical Report](https://reports.sustainableaigroup.com
 
 | Result (defaults) | Water consumption | Scarcity-weighted |
 |---|---:|---:|
-| Typical GPT-4o chat session, inference | 2.77 mL | 38.9 mL world-eq |
-| Worked example (80.3 MWh serving accelerator energy), inventory | 805.8 m³ | 11,466 m³ world-eq |
-| Reference inventory (100 MWh GPU + 100 MWh TPU), inventory | 1,985 m³ | 30,103 m³ world-eq |
+| Typical GPT-4o chat session, inference | 2.80 mL | 39.3 mL world-eq |
+| Worked example (80.3 MWh serving accelerator energy), inventory | 815.6 m³ | 11,576 m³ world-eq |
+| Reference inventory (100 MWh GPU + 100 MWh TPU), inventory | 2,009 m³ | 30,371 m³ world-eq |
 
 Every value is stored once in [`data/`](data/README.md). `python scripts/caiwc.py` recalculates the results and checks them against the report text.
 
