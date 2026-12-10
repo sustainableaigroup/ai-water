@@ -1,8 +1,8 @@
 parameter,value,unit,shown_as,applies_to,sections,source,notes
-wue_site_l_per_kwh_it,0.54,L/kWh,0.54 L/kWh,"On-site water, per kWh of IT energy",default-wue;adopted-factors;calculation-steps;worked-example,lbnl2024datacenter,Rung 3 default. Derived below; LBNL's plotted national average divides the same water by total electricity
-lbnl_direct_water_2023_billion_l,66,billion L,66 billion litres,US data center direct water 2023,default-wue,lbnl2024datacenter,LBNL (2024) Fig. 5.9
-lbnl_dc_electricity_2023_twh,176,TWh,176 TWh,US data center electricity 2023,default-wue,lbnl2024datacenter,LBNL (2024) Fig. 5.6
-lbnl_infrastructure_share_2023,0.30,fraction,30%,Share of data center electricity used outside IT equipment,default-wue,lbnl2024datacenter,LBNL (2024) Fig. 5.6
+wue_site_l_per_kwh_it,0.57,L/kWh,0.57 L/kWh,"On-site water, per kWh of IT energy",default-wue;adopted-factors;calculation-steps;worked-example,lbnl2024datacenter;lbnl2025update,Rung 3 default for US data centers in 2024. LBNL's site WUE per kWh of total electricity multiplied by the 2024 PUE
+lbnl_site_wue_total_2023,0.375,L/kWh,0.375 L/kWh,"US data center on-site water per kWh of total electricity, 2023",default-wue,lbnl2024datacenter,"LBNL (2024) Fig. 4.7; 66 billion litres (Fig. 5.9) over 176 TWh (Fig. 5.6)"
+lbnl_site_wue_total_2024,0.39,L/kWh,0.39 L/kWh,"US data center on-site water per kWh of total electricity, 2024, upper end of LBNL's range",default-wue,lbnl2024datacenter,"LBNL (2024) Fig. 4.7, read from the figure; 2024 range about 0.38 to 0.39"
+lbnl_pue_2023,1.43,x,1.43,"US data center PUE, 2023",default-wue,lbnl2024datacenter,LBNL (2024) Fig. 4.6
 ewif_l_per_kwh,1.27,L/kWh,1.27 L/kWh,"Generation water, per kWh of facility energy",default-generation-factor;adopted-factors;calculation-steps;worked-example,electricitymaps2026brief,"Rung 3 default. US contiguous 2025, consumption-based (flow-traced), direct freshwater, net reservoir evaporation for hydropower"
 ewif_generation_based,1.24,L/kWh,1.24 L/kWh,US electricity generated 2025,default-generation-factor,electricitymaps2026brief,
 ewif_excl_hydro,0.96,L/kWh,0.96 L/kWh,"US 2025, consumption-based, excluding hydropower",default-generation-factor;hydropower;sensitivity-scenarios,electricitymaps2026brief,Lower sensitivity
