@@ -208,6 +208,8 @@ We use the following standards and datasets because each covers a different part
 
 We use the common value when sources agree; when estimates differ, we explain why and report the range.
 
+The result is an inventory, as for greenhouse gases: it counts water consumed at identifiable points using location-specific data. It is not a full life-cycle assessment, which would also include water further up the supply chain, such as for extracting fuel or building the data centre (§2.3).
+
 ## 1.3 Relationship to CLEER and CAIEC {#relationship-to-cleer-and-caiec}
 
 The CLEER methodology estimates the accelerator energy per token for closed AI models [@saig2026cleer].
@@ -534,7 +536,7 @@ Google's measurement of Gemini Apps reports 0.26 mL for the median text prompt [
 
 ### Mistral {#comparison-mistral}
 
-Mistral's life-cycle assessment of Mistral Large 2, carried out with Carbone 4 and ADEME, reports 45 mL of water for a 400-token Le Chat response and 281,000 m³ for training and 18 months of use [@mistral2025lca]. It is the only provider figure that includes hardware manufacturing. The indicator is Water Consumption Potential from life-cycle databases, which covers the full supply chain of every input, so it is not directly comparable with operational consumption.
+Mistral's life-cycle assessment of Mistral Large 2, carried out with Carbone 4 and ADEME, reports 45 mL of water for a 400-token Le Chat response and 281,000 m³ for training and 18 months of use [@mistral2025lca]. It is the only provider figure that includes hardware manufacturing. The indicator is Water Consumption Potential from life-cycle databases. It traces water through the full supply chain of every input, a wider boundary than the direct consumption counted here at the data centre, power plants and chip factories. Life-cycle database values for electricity water also vary widely between indicators and datasets, so the two results are not directly comparable.
 
 ### Academic estimates and tools {#comparison-academic}
 
