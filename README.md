@@ -8,7 +8,7 @@ The latest version is always at <https://reports.sustainableaigroup.com/ai-water
 
 | Version | Published | Permanent URL | DOI |
 |---|---|---|---|
-| CAIWC-1226 | 16 December 2026 | <https://reports.sustainableaigroup.com/ai-water/1226/> | Pending |
+| CAIWC-1226 | 17 December 2026 | <https://reports.sustainableaigroup.com/ai-water/1226/> | Pending |
 
 Please cite the specific version you used. Releases, PDFs and DOIs are listed under [Releases](https://github.com/sustainableaigroup/ai-water/releases). See [VERSIONING.md](VERSIONING.md) for the versioning and change-record policy.
 
