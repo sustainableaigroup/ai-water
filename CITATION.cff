@@ -13,6 +13,7 @@ authors:
     affiliation: Sustainable AI Group
 version: CAIWC-1226
 date-released: 2026-12-17
+doi: 10.5281/zenodo.25306857
 license: CC-BY-4.0
 url: "https://reports.sustainableaigroup.com/ai-water/1226/"
 repository-code: "https://github.com/sustainableaigroup/ai-water"
@@ -30,4 +31,5 @@ preferred-citation:
     name: Sustainable AI Group
   year: 2026
   version: CAIWC-1226
+  doi: 10.5281/zenodo.25306857
   url: "https://reports.sustainableaigroup.com/ai-water/1226/"
