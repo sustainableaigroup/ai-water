@@ -3,8 +3,10 @@
 
 (() => {
   const links = {
-    dashboardUrl: "cleerdash.sustainableaigroup.com",
-    githubUrl: "https://github.com/sustainableaigroup/cleer-public",
+    dashboardUrl: "https://cleerdash.sustainableaigroup.com/",
+    githubUrl: "https://github.com/sustainableaigroup/ai-water/issues",
+    explorerUrl: "https://sustainableaigroup.com/water-explorer",
+    blogUrl: "https://sustainableaigroup.com/waterlaunch",
     contactUrl: "https://sustainableaigroup.com/#contact"
   };
 
@@ -55,20 +57,31 @@
         <span aria-hidden="true">↗</span> Feedback
       </a>
 
-            <a
+      <a
         class="saig-resource-link"
         href="${links.dashboardUrl}"
+        target="_blank"
+        rel="noopener noreferrer"
       >
         <span aria-hidden="true">↗</span> Dashboard
       </a>
 
       <a
         class="saig-resource-link"
-        href="https://reports.sustainableaigroup.com/CLEER-Tech-Report/"
+        href="${links.explorerUrl}"
         target="_blank"
         rel="noopener noreferrer"
       >
-        <span aria-hidden="true">↗</span> Companion Report
+        <span aria-hidden="true">↗</span> Water Explorer
+      </a>
+
+      <a
+        class="saig-resource-link"
+        href="${links.blogUrl}"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span aria-hidden="true">↗</span> Blog
       </a>
 
       <a

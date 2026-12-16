@@ -654,4 +654,3 @@ Every value in this report is stored once in the `data/` folder of the report re
 
 {{< include _changelog.qmd >}}
 
-# Bibliography {.unnumbered}
