@@ -2,7 +2,7 @@
   "report": "Closed AI Water Calculation",
   "series": "CAIWC",
   "latest": "1226",
-  "concept_doi": null,
+  "concept_doi": "10.5281/zenodo.25306856",
   "versions": [
     {
       "code": "1226",
@@ -10,7 +10,7 @@
       "date": "2026-12-17",
       "url": "/ai-water/1226/",
       "pdf": "/ai-water/1226/CAIWC-1226.pdf",
-      "doi": null,
+      "doi": "10.5281/zenodo.25306857",
       "changelog": null,
       "cleer_factor_release": "1226",
       "caiec_version": "CAIEC-1226"

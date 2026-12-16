@@ -8,9 +8,9 @@ The latest version is always at <https://reports.sustainableaigroup.com/ai-water
 
 | Version | Published | Permanent URL | DOI |
 |---|---|---|---|
-| CAIWC-1226 | 17 December 2026 | <https://reports.sustainableaigroup.com/ai-water/1226/> | Pending |
+| CAIWC-1226 | 17 December 2026 | <https://reports.sustainableaigroup.com/ai-water/1226/> | [10.5281/zenodo.25306857](https://doi.org/10.5281/zenodo.25306857) |
 
-Please cite the specific version you used. Releases, PDFs and DOIs are listed under [Releases](https://github.com/sustainableaigroup/ai-water/releases). See [VERSIONING.md](VERSIONING.md) for the versioning and change-record policy.
+Please cite the specific version you used. The concept DOI [10.5281/zenodo.25306856](https://doi.org/10.5281/zenodo.25306856) always resolves to the latest version. Releases, PDFs and DOIs are listed under [Releases](https://github.com/sustainableaigroup/ai-water/releases). See [VERSIONING.md](VERSIONING.md) for the versioning and change-record policy.
 
 ## Key Numbers
 
