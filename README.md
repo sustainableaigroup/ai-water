@@ -2,7 +2,15 @@
 
 Companion to the [CLEER Technical Report](https://reports.sustainableaigroup.com/CLEER-Tech-Report/) and the [Closed AI Emissions Calculation](https://reports.sustainableaigroup.com/ai-emissions/) (CAIEC). It converts the energy of closed AI model use into freshwater consumption for corporate inventories: on-site cooling water, electricity generation water and hardware manufacturing water, with a scarcity-weighted result (AWARE 2.0) next to every volume.
 
-**Status: draft.** The first version, CAIWC-1226, has not been released. The repository is private until then.
+## Versions
+
+The latest version is always at <https://reports.sustainableaigroup.com/ai-water/>. Every released version is also kept, unchanged, at its own permanent URL:
+
+| Version | Published | Permanent URL | DOI |
+|---|---|---|---|
+| CAIWC-1226 | 16 December 2026 | <https://reports.sustainableaigroup.com/ai-water/1226/> | Pending |
+
+Please cite the specific version you used. Releases, PDFs and DOIs are listed under [Releases](https://github.com/sustainableaigroup/ai-water/releases). See [VERSIONING.md](VERSIONING.md) for the versioning and change-record policy.
 
 ## Key Numbers
 

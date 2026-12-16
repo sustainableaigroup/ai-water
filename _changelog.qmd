@@ -12,7 +12,7 @@ Each calculation version uses a specific CLEER release for accelerator energy pe
 
 | Calculation version | Published | CLEER factor release | CAIEC version | Status |
 |---|---|---|---|---|
-| CAIWC-1226 | Draft | 1226 | CAIEC-1226 | Draft |
+| CAIWC-1226 | 16 December 2026 | 1226 | CAIEC-1226 | Latest |
 : Compatibility with CLEER and CAIEC releases. {#tbl-compatibility tbl-colwidths="[22,18,20,20,20]"}
 
 ## D.2 Changes {#d.2-changes}
