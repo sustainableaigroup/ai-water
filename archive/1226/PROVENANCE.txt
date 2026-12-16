@@ -1,0 +1,8 @@
+CAIWC-1226 archive: provenance
+
+Source:   commit 421b067 (tagged CAIWC-1226 at release)
+Frozen:   2026-12-16
+HTML:     rendered from the tagged source with Quarto 1.10.19
+PDF:      the file published on the live site at release
+Integrity: SHA256SUMS lists every file in this folder; the deploy workflow
+           verifies it on every build.
